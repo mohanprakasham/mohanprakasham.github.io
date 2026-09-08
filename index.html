@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mohan Prakasham · AI & Cloud Engineer</title>
-  <meta name="description" content="Mohan Prakasham, Microsoft Certified Azure AI Engineer building multi-agent AI systems, LLM integrations, and intelligent cloud applications. 17 years of enterprise software engineering experience in the IT Industry." />
+  <meta name="description" content="Mohan Prakasham, AI & Cloud Engineer focused on the intersection of AI and cloud engineering. Building multi-agent systems, LLM integrations, and AI-assisted developer tooling for global enterprises. 17 years of enterprise software engineering experience in the IT Industry." />
 
   <!-- SEO & Identity -->
   <meta name="author" content="Mohan Prakasham" />
@@ -158,6 +158,7 @@
     .narrate-btn:hover { transform: translateY(-1px); }
     .narrate-btn.playing { background-color: #1d4ed8 !important; color: white !important; border-color: #1d4ed8 !important; }
     .narrate-btn.playing svg { color: white !important; }
+    .contact-print-label { display: none; }
 
     .mohan-widget { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     .mohan-widget.minimized { width: 84px; height: 84px; }
@@ -300,8 +301,27 @@
       .text-blue-400, .text-blue-600 { color: #1d4ed8 !important; }
       .text-green-700, .text-green-600 { color: #15803d !important; }
 
-      /* Keep colored badges and tags visible */
-      .bg-green-50, .bg-green-100, .bg-blue-50, .bg-blue-100, .bg-slate-100 { background-color: #f1f5f9 !important; }
+      /* Hide education logo in print — no empty space left behind */
+      .education-logo-container { display: none !important; }
+      /* Keep cert badge images and education logo visible in print */
+      #certifications img {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      /* Cert badge images — ensure they render at proper size */
+      #certifications .w-20.h-20 {
+        width: 64pt !important;
+        height: 64pt !important;
+        display: block !important;
+      }
+      #certifications .w-20.h-20 img {
+        width: 64pt !important;
+        height: 64pt !important;
+        object-fit: contain !important;
+      }
 
       /* Borders should remain visible */
       [class*="border"] { border-color: #cbd5e1 !important; }
@@ -366,6 +386,35 @@
         content: " (" attr(href) ")"; font-size: 88%; color: #64748b;
       }
       a[href^="#"]:after { content: ""; }
+      /* Contact section — show details in print, hide icon-only layout */
+      #contact .contact-icon-btn {
+        display: flex !important;
+        width: auto !important;
+        height: auto !important;
+        background: none !important;
+        border: none !important;
+        padding: 2pt 0 !important;
+        border-radius: 0 !important;
+        gap: 6pt !important;
+        align-items: center !important;
+      }
+      #contact .flex.gap-4.flex-wrap {
+        display: block !important;
+      }
+      #contact .contact-icon-btn svg {
+        width: 14pt !important;
+        height: 14pt !important;
+        flex-shrink: 0 !important;
+        stroke: #334155 !important;
+        fill: #334155 !important;
+      }
+      .contact-print-label {
+        display: inline !important;
+        font-size: 10pt !important;
+        color: #0f172a !important;
+        font-weight: 500 !important;
+      }
+      #contact a[href]:after { content: "" !important; }
 
       /* === SKILLS SECTION — PDF SHOWS ALL CATEGORIES === */
       /* Hide the interactive tab buttons (no point in PDF) */
@@ -705,14 +754,18 @@
       body.ats-print-mode #achievements .group {
         background: white !important;
         border: none !important;
-        padding: 1pt 0 !important;
+        padding: 4pt 0 3pt 0 !important;
         margin: 0 !important;
+        border-bottom: 0.5pt solid #e2e8f0 !important;
         page-break-inside: avoid !important;
         display: block !important;
       }
+      body.ats-print-mode #achievements .group:last-child {
+        border-bottom: none !important;
+      }
       body.ats-print-mode #achievements .group > div {
         display: flex !important;
-        align-items: center !important;
+        align-items: flex-start !important;
         gap: 6pt !important;
       }
       body.ats-print-mode #achievements .group > div > div:last-child {
@@ -721,31 +774,45 @@
       body.ats-print-mode #achievements h4 {
         font-size: 10pt !important;
         font-weight: 600 !important;
-        margin: 0 0 1pt 0 !important;
+        margin: 0 0 2pt 0 !important;
         display: block !important;
+        line-height: 1.4 !important;
       }
       body.ats-print-mode #achievements .group h4::before { content: ""; }
       body.ats-print-mode #achievements p {
         display: block !important;
-        font-size: 10pt !important;
+        font-size: 9.5pt !important;
         margin: 0 !important;
+        line-height: 1.4 !important;
+        color: #475569 !important;
+      }
+      body.ats-print-mode #achievements p span {
+        color: #475569 !important;
+        font-weight: normal !important;
       }
       body.ats-print-mode #achievements p::before { content: ""; }
       /* Hide the year div completely — already mentioned in the detail */
       body.ats-print-mode #achievements .group .text-xs.text-slate-400.mt-2 {
         display: none !important;
       }
-      /* Hide read button, show quote in print */
+      /* Visual print mode — achievement spacing */
       @media print {
+        #achievements .group {
+          page-break-inside: avoid !important;
+          margin-bottom: 4pt !important;
+        }
+        #achievements .group p span {
+          color: #64748b !important;
+        }
         .achievement-read-btn { display: none !important; }
         .achievement-print-quote { display: block !important; margin-top: 4pt !important; padding-top: 4pt !important; border-top: 0.5pt solid #cbd5e1 !important; }
-        .achievement-quote-text { font-size: 9pt !important; color: #334155 !important; font-style: italic !important; line-height: 1.4 !important; margin: 0 0 2pt 0 !important; }
+        .achievement-quote-text { font-size: 9pt !important; color: #334155 !important; font-style: italic !important; line-height: 1.5 !important; margin: 0 0 2pt 0 !important; }
         .achievement-quoted-by { font-size: 8.5pt !important; color: #64748b !important; font-style: normal !important; margin: 0 !important; }
-        body.ats-print-mode .achievement-quote-text { font-size: 9pt !important; color: #000 !important; font-style: italic !important; }
+        body.ats-print-mode .achievement-quote-text { font-size: 9pt !important; color: #000 !important; font-style: italic !important; line-height: 1.5 !important; }
         body.ats-print-mode .achievement-quoted-by { font-size: 8.5pt !important; color: #444 !important; }
       }
 
-      /* Education: plain text */
+      body.ats-print-mode .education-logo-container { display: none !important; }
       body.ats-print-mode #achievements .mt-16 {
         background: white !important;
         border: none !important;
@@ -828,33 +895,11 @@
       </div>
       <!-- Desktop action buttons -->
       <div class="hidden md:flex items-center gap-2">
-        <div class="relative" id="downloadMenuWrap">
-          <button onclick="toggleDownloadMenu(event)" aria-label="Download resume options" title="Download resume" class="w-9 h-9 rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-colors flex items-center justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          </button>
-          <div id="downloadMenu" class="hidden absolute right-0 mt-2 w-64 bg-white border border-slate-200 rounded-lg shadow-xl py-1 z-50">
-            <button onclick="printVisualPDF(); closeDownloadMenu();" class="w-full text-left px-4 py-3 hover:bg-slate-50 flex items-start gap-3">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-              <div>
-                <div class="text-sm font-semibold text-slate-900">Visual Resume</div>
-                <div class="text-xs text-slate-500 mt-0.5">Designed PDF with icons & badges</div>
-              </div>
-            </button>
-            <button onclick="printATSPDF(); closeDownloadMenu();" class="w-full text-left px-4 py-3 hover:bg-slate-50 flex items-start gap-3 border-t border-slate-100">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
-              <div>
-                <div class="text-sm font-semibold text-slate-900">ATS Resume</div>
-                <div class="text-xs text-slate-500 mt-0.5">Plain text, optimized for ATS</div>
-              </div>
-            </button>
-          </div>
-        </div>
+        <button onclick="printATSPDF()" aria-label="Download resume" title="Download Resume" class="w-9 h-9 rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-colors flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        </button>
         <a href="https://www.linkedin.com/in/mohan-prakasham/" target="_blank" rel="noopener" aria-label="LinkedIn profile" class="w-9 h-9 rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition-colors flex items-center justify-center">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-        <a href="#contact" class="px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-md hover:bg-slate-800 transition-colors flex items-center gap-1.5">
-          Get in touch
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
         </a>
       </div>
       <!-- Mobile: linkedin + hamburger -->
@@ -880,8 +925,8 @@
         <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-md">Contact</a>
       </div>
       <div class="px-4 py-3 border-t border-slate-100 flex gap-2">
-        <button onclick="printVisualPDF(); closeMobileMenu();" class="flex-1 py-2.5 text-sm font-medium text-center bg-slate-100 text-slate-800 rounded-md hover:bg-slate-200 flex items-center justify-center gap-1.5">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <button onclick="printATSPDF(); closeMobileMenu();" class="flex-1 py-2.5 text-sm font-medium text-center bg-slate-100 text-slate-800 rounded-md hover:bg-slate-200 flex items-center justify-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
           Resume
         </button>
         <a href="https://www.linkedin.com/in/mohan-prakasham/" target="_blank" rel="noopener" onclick="closeMobileMenu()" class="flex-1 py-2.5 text-sm font-medium text-center bg-[#0A66C2] text-white rounded-md flex items-center justify-center gap-1.5">
@@ -972,7 +1017,7 @@
             <span id="typingText" class="typing-cursor font-medium text-slate-800">AI & Cloud Engineer</span>
           </p>
           <p class="text-lg md:text-xl text-slate-700 max-w-2xl mb-6 leading-relaxed font-normal">
-            Software engineer driven by <span class="text-slate-900 font-semibold">sound architecture</span>, <span class="text-slate-900 font-semibold">code quality</span>, <span class="text-slate-900 font-semibold">performance</span>, and <span class="text-slate-900 font-semibold">security</span>, with seventeen years of mission-critical delivery across insurance, healthcare, real estate, and retail, and an unbroken curiosity for what comes next: <span class="text-blue-600 font-semibold">intelligent systems</span>.
+            Software engineer driven by <span class="text-slate-900 font-semibold">sound architecture</span>, <span class="text-slate-900 font-semibold">code quality</span>, <span class="text-slate-900 font-semibold">performance</span>, and <span class="text-slate-900 font-semibold">security</span> — now focused on the intersection of <span class="text-blue-600 font-semibold">AI and cloud engineering</span>. Building multi-agent systems, LLM integrations, and AI-assisted developer tooling for global enterprises, with an unbroken curiosity for what comes next: <span class="text-blue-600 font-semibold">intelligent systems</span>.
           </p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 mt-2 border-t border-slate-200">
             <div><div class="text-3xl font-bold text-slate-900">17+</div><div class="text-sm text-slate-500 mt-1">Years Experience</div></div>
@@ -1132,13 +1177,13 @@
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="achievementsGrid"></div>
       <div class="mt-16 p-8 bg-gradient-to-br from-slate-50 to-blue-50/30 border border-slate-200 rounded-2xl">
         <div class="flex items-start gap-5">
-          <div class="w-14 h-14 rounded-xl bg-white shadow-sm flex items-center justify-center flex-shrink-0 overflow-hidden p-1">
+          <div class="w-20 h-20 rounded-xl bg-white shadow-sm flex items-center justify-center flex-shrink-0 overflow-hidden education-logo-container">
             <img
               src="https://raw.githubusercontent.com/mohanprakasham/mohanprakasham.github.io/main/RMK_Engineering_College_logo.gif"
               alt="R.M.K. Engineering College"
               class="w-full h-full object-contain"
-              loading="lazy"
-              onerror="this.onerror=null;this.parentElement.innerHTML='<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'28\' height=\'28\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'#2563eb\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20\'/></svg>';"
+              loading="eager"
+              onerror="this.onerror=null;this.style.display='none';"
             />
           </div>
           <div>
@@ -1168,44 +1213,38 @@
             </button>
           </div>
           <h2 class="text-4xl md:text-5xl font-bold mb-6 tracking-tight">Let's build something<br /><span class="text-blue-400">exceptional</span> together.</h2>
-          <p class="text-lg text-slate-300 mb-8 leading-relaxed">Open to AI engineering roles, multi-agent system development, and AI architecture consulting, building intelligent, production-grade systems for forward-thinking teams.</p>
-          <div class="flex flex-wrap gap-3">
-            <a href="mailto:mohan.leo18586@gmail.com" class="px-5 py-3 bg-white text-slate-900 text-sm font-medium rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              Send an email
-            </a>
-            <a href="https://www.linkedin.com/in/mohan-prakasham/" target="_blank" rel="noopener" class="px-5 py-3 bg-[#0A66C2] text-white text-sm font-medium rounded-lg hover:bg-[#004182] transition-colors flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              LinkedIn
-            </a>
-            <a href="tel:+919003034264" class="px-5 py-3 bg-white/10 text-white text-sm font-medium rounded-lg hover:bg-white/20 transition-colors flex items-center gap-2 border border-white/20">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              +91 900-303-4264
-            </a>
-          </div>
+          <p class="text-lg text-slate-300 leading-relaxed">Open to AI engineering roles, multi-agent system development, and AI architecture consulting, building intelligent, production-grade systems for forward-thinking teams.</p>
         </div>
-        <div class="space-y-4">
-          <div class="p-5 bg-white/5 backdrop-blur border border-white/10 rounded-xl">
-            <div class="flex items-center gap-3 mb-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><div class="text-xs uppercase tracking-wider text-slate-400">Email</div></div>
-            <div class="text-sm font-medium">mohan.leo18586@gmail.com</div>
+        <div class="flex gap-4 flex-wrap">
+
+          <!-- Email -->
+          <a href="mailto:mohan.leo18586@gmail.com" class="contact-icon-btn group w-14 h-14 bg-white/5 backdrop-blur border border-white/10 rounded-xl hover:bg-white/10 hover:border-white/30 transition-all flex items-center justify-center" title="mohan.leo18586@gmail.com">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span class="contact-print-label">mohan.leo18586@gmail.com</span>
+          </a>
+
+          <!-- Phone -->
+          <a href="tel:+919003034264" class="contact-icon-btn group w-14 h-14 bg-white/5 backdrop-blur border border-white/10 rounded-xl hover:bg-white/10 hover:border-white/30 transition-all flex items-center justify-center" title="+91 900-303-4264">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="contact-print-label">+91 900-303-4264</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/mohan-prakasham/" target="_blank" rel="noopener" class="contact-icon-btn group w-14 h-14 bg-white/5 backdrop-blur border border-white/10 rounded-xl hover:bg-white/10 hover:border-white/30 transition-all flex items-center justify-center" title="linkedin.com/in/mohan-prakasham">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="#60a5fa"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <span class="contact-print-label">linkedin.com/in/mohan-prakasham</span>
+          </a>
+
+          <!-- Location -->
+          <div class="contact-icon-btn w-14 h-14 bg-white/5 backdrop-blur border border-white/10 rounded-xl flex items-center justify-center" title="Chennai, Tamil Nadu, India">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="contact-print-label">Chennai, Tamil Nadu, India</span>
           </div>
-          <div class="p-5 bg-white/5 backdrop-blur border border-white/10 rounded-xl">
-            <div class="flex items-center gap-3 mb-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><div class="text-xs uppercase tracking-wider text-slate-400">Phone</div></div>
-            <div class="text-sm font-medium">+91 900-303-4264</div>
-          </div>
-          <div class="p-5 bg-white/5 backdrop-blur border border-white/10 rounded-xl">
-            <div class="flex items-center gap-3 mb-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#60a5fa"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><div class="text-xs uppercase tracking-wider text-slate-400">LinkedIn</div></div>
-            <a href="https://www.linkedin.com/in/mohan-prakasham/" target="_blank" rel="noopener" class="text-sm font-medium hover:text-blue-300 transition-colors break-all">linkedin.com/in/mohan-prakasham</a>
-          </div>
-          <div class="p-5 bg-white/5 backdrop-blur border border-white/10 rounded-xl">
-            <div class="flex items-center gap-3 mb-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><div class="text-xs uppercase tracking-wider text-slate-400">Location</div></div>
-            <div class="text-sm font-medium">Chennai, Tamil Nadu, India</div>
-          </div>
+
         </div>
       </div>
-      <div class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="text-sm text-slate-400">© 2026 Mohan Prakasham. Built with passion for engineering.</div>
-
       </div>
     </div>
   </section>
@@ -1326,22 +1365,22 @@
     ];
 
     const achievements = [
-      { icon:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>', title:'Spirit of Royal London (SoRL) CEO Award', detail:"Presented by CEO Barry O'Dwyer & COO Peter Josse, Royal London Group, for contributions to AI and GitHub Copilot adoption", year:'2026' },
-      { icon:'<rect x="5" y="5" width="14" height="14" rx="2" fill="#334155" class="ai-chip-bg"/><line x1="5" y1="9" x2="2" y2="9"/><line x1="5" y1="15" x2="2" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/><line x1="9" y1="5" x2="9" y2="2"/><line x1="15" y1="5" x2="15" y2="2"/><line x1="9" y1="22" x2="9" y2="19"/><line x1="15" y1="22" x2="15" y2="19"/><text x="12" y="13.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="800" fill="white" stroke="none" style="fill:white" class="ai-chip-label">AI</text>', title:'Daring to Innovate – AI Champion', detail:'Cognizant Cheers Award – Aug 2026', year:'2026', quote:'Mohan has consistently demonstrated exceptional technical leadership and commitment to team success. As one of the key developers in the team, he has played a pivotal role in delivering value-added solutions for both internal initiatives and client projects. Beyond his individual contributions, Mohan has been instrumental in mentoring junior developers, guiding their technical growth, and overseeing GenAI training initiatives to build team capability. During the recent client visit, Mohan served as an AI Coach, providing hands-on mentoring and leadership that enabled the team to successfully complete the hackathon and showcase innovative AI-driven solutions. His ability to inspire, guide, and elevate the performance of others has had a lasting impact on both the team and the client. In addition, he continues to play a critical role in supporting project staffing needs by identifying and recommending the right talent to meet evolving project demands. His combination of technical excellence, leadership, mentorship, and commitment to organizational growth makes him highly deserving of this recognition.', quotedBy:'Sakthi Mohan Kandaswamy, Engagement Portfolio Lead at Cognizant' },
-      { icon:'<rect x="5" y="5" width="14" height="14" rx="2" fill="#334155" class="ai-chip-bg"/><line x1="5" y1="9" x2="2" y2="9"/><line x1="5" y1="15" x2="2" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/><line x1="9" y1="5" x2="9" y2="2"/><line x1="15" y1="5" x2="15" y2="2"/><line x1="9" y1="22" x2="9" y2="19"/><line x1="15" y1="22" x2="15" y2="19"/><text x="12" y="13.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="800" fill="white" stroke="none" style="fill:white" class="ai-chip-label">AI</text>', title:'Raising the Bar – Driving Growth & Knowledge', detail:'Cognizant Cheers Award – Dec 2025', year:'2025', quote:'It is with great pride that I nominate Mohan, recognising his outstanding and multifaceted contributions throughout the year. Mohan has been a driving force in elevating our team\'s capabilities, mentoring numerous PAT members and guiding them through targeted technology upskilling for project excellence. He played a pivotal role in enabling junior developers to establish the GHCP use case repository library—a resource that has garnered high praise from both Cognizant leadership and our clients. A passionate learner, Mohan has proactively upskilled himself on cutting-edge GenAI tools and has achieved external certifications, including AI-900, GitHub Copilot – Dot Net Developer, and Prompt Engineering – Dot Net. Beyond his personal growth, he has generously volunteered to spearhead Agentic AI knowledge-sharing sessions—such as the Know-to-Grow series—benefiting teams across accounts and earning widespread appreciation. Mohan\'s stellar contribution to the Vibe Coding initiative and his active role in the Enspire Event, where he helped showcase the Agentic AI use case to Cognizant\'s senior leadership, have further cemented his reputation as an innovator and leader. His dedication, enthusiasm for learning, and commitment to team success make him an invaluable asset to our organisation. I am confident that Mohan will continue to deliver exceptional impact in the years ahead.', quotedBy:'Sakthi Mohan Kandaswamy, Engagement Portfolio Lead at Cognizant' },
-      { icon:'<rect x="5" y="5" width="14" height="14" rx="2" fill="#334155" class="ai-chip-bg"/><line x1="5" y1="9" x2="2" y2="9"/><line x1="5" y1="15" x2="2" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/><line x1="9" y1="5" x2="9" y2="2"/><line x1="15" y1="5" x2="15" y2="2"/><line x1="9" y1="22" x2="9" y2="19"/><line x1="15" y1="22" x2="15" y2="19"/><text x="12" y="13.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="800" fill="white" stroke="none" style="fill:white" class="ai-chip-label">AI</text>', title:'Raising the Bar – GenAI Champion', detail:'Cognizant Cheers Award – Dec 2024', year:'2024', quote:'I wanted to take a moment to extend my gratitude and appreciation for all your incredible contributions towards GitHub Copilot throughout this year. Your hard work, dedication, and commitment have truly made a significant impact, and I couldn\'t be prouder of what we have achieved together. Let\'s continue to strive for excellence and make even greater strides in the upcoming years.', quotedBy:'Sakthi Mohan Kandaswamy, Engagement Portfolio Lead, Cognizant' },
-      { icon:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>', title:'GitHub Copilot Fusion Hackathon', detail:'Won 7th Place – Season 1, Q3 2024', year:'2024', quote:'Mohan Prakasham , congratulations on winning the GitHub Copilot Fusion Hackathon - Season 1 award. Your passion and commitment to excellence have set you apart as a shining example for others to follow. You have pushed boundaries, inspired innovation, and shaped the digital world with your expertise and dedication. Your achievements inspire us all to reach for greater heights and strive for success in our own endeavors.', quotedBy:'Sankara Venkataraman, Portfolio Delivery Lead at Cognizant' },
-      { icon:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>', title:'Always Striving – Excellence in AI Skill Development', detail:'Cognizant Cheers – Jun 2024', year:'2024', quote:'Mohan upskilled himself in the AI Code companion tool in the last 6 months and helped his peers as well to upskill in it and gave many demo to the key clients, took an extra mile and participated in the Hackathon conducted by Microsoft and cognizant academy and won 7th position in it. He always striving to delivery better for both account and Client. in parallel he was mentoring the team as well on the same.', quotedBy:'Sakthi Mohan Kandaswamy, Engagement Portfolio Lead at Cognizant' },
-      { icon:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>', title:'Platinum Award – Passion', detail:'Client Appreciations – Q3 2019', year:'2019', quote:'Associate went above and beyond to support Client deliverable. Received multiple appreciation from the customer. The client considers him a very valuable asset for his both his technical and business knowledge and expertise.', quotedBy:'Makarand More, Senior Manager at Cognizant' },
-      { icon:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>', title:'Associate of the Quarter', detail:'Cognizant – Q1 2019', year:'2019' },
+      { icon:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>', title:'Spirit of Royal London (SoRL) CEO Award', detail:'Royal London Group', year:'Jul 2026' },
+      { icon:'<rect x="5" y="5" width="14" height="14" rx="2" fill="#334155" class="ai-chip-bg"/><line x1="5" y1="9" x2="2" y2="9"/><line x1="5" y1="15" x2="2" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/><line x1="9" y1="5" x2="9" y2="2"/><line x1="15" y1="5" x2="15" y2="2"/><line x1="9" y1="22" x2="9" y2="19"/><line x1="15" y1="22" x2="15" y2="19"/><text x="12" y="13.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="800" fill="white" stroke="none" style="fill:white" class="ai-chip-label">AI</text>', title:'Daring to Innovate – AI Champion', detail:'Cognizant Cheers Award', year:'Aug 2026', quote:'Mohan has consistently demonstrated exceptional technical leadership and commitment to team success. As one of the key developers in the team, he has played a pivotal role in delivering value-added solutions for both internal initiatives and client projects. Beyond his individual contributions, Mohan has been instrumental in mentoring junior developers, guiding their technical growth, and overseeing GenAI training initiatives to build team capability. During the recent client visit, Mohan served as an AI Coach, providing hands-on mentoring and leadership that enabled the team to successfully complete the hackathon and showcase innovative AI-driven solutions. His ability to inspire, guide, and elevate the performance of others has had a lasting impact on both the team and the client. In addition, he continues to play a critical role in supporting project staffing needs by identifying and recommending the right talent to meet evolving project demands. His combination of technical excellence, leadership, mentorship, and commitment to organizational growth makes him highly deserving of this recognition.', quotedBy:'Sakthi Mohan Kandaswamy, Engagement Portfolio Lead at Cognizant' },
+      { icon:'<rect x="5" y="5" width="14" height="14" rx="2" fill="#334155" class="ai-chip-bg"/><line x1="5" y1="9" x2="2" y2="9"/><line x1="5" y1="15" x2="2" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/><line x1="9" y1="5" x2="9" y2="2"/><line x1="15" y1="5" x2="15" y2="2"/><line x1="9" y1="22" x2="9" y2="19"/><line x1="15" y1="22" x2="15" y2="19"/><text x="12" y="13.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="800" fill="white" stroke="none" style="fill:white" class="ai-chip-label">AI</text>', title:'Raising the Bar – Driving Growth & Knowledge', detail:'Cognizant Cheers Award', year:'Dec 2025', quote:'It is with great pride that I nominate Mohan, recognising his outstanding and multifaceted contributions throughout the year. Mohan has been a driving force in elevating our team\'s capabilities, mentoring numerous PAT members and guiding them through targeted technology upskilling for project excellence. He played a pivotal role in enabling junior developers to establish the GHCP use case repository library—a resource that has garnered high praise from both Cognizant leadership and our clients. A passionate learner, Mohan has proactively upskilled himself on cutting-edge GenAI tools and has achieved external certifications, including AI-900, GitHub Copilot – Dot Net Developer, and Prompt Engineering – Dot Net. Beyond his personal growth, he has generously volunteered to spearhead Agentic AI knowledge-sharing sessions—such as the Know-to-Grow series—benefiting teams across accounts and earning widespread appreciation. Mohan\'s stellar contribution to the Vibe Coding initiative and his active role in the Enspire Event, where he helped showcase the Agentic AI use case to Cognizant\'s senior leadership, have further cemented his reputation as an innovator and leader. His dedication, enthusiasm for learning, and commitment to team success make him an invaluable asset to our organisation. I am confident that Mohan will continue to deliver exceptional impact in the years ahead.', quotedBy:'Sakthi Mohan Kandaswamy, Engagement Portfolio Lead at Cognizant' },
+      { icon:'<rect x="5" y="5" width="14" height="14" rx="2" fill="#334155" class="ai-chip-bg"/><line x1="5" y1="9" x2="2" y2="9"/><line x1="5" y1="15" x2="2" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/><line x1="9" y1="5" x2="9" y2="2"/><line x1="15" y1="5" x2="15" y2="2"/><line x1="9" y1="22" x2="9" y2="19"/><line x1="15" y1="22" x2="15" y2="19"/><text x="12" y="13.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="800" fill="white" stroke="none" style="fill:white" class="ai-chip-label">AI</text>', title:'Raising the Bar – GenAI Champion', detail:'Cognizant Cheers Award', year:'Dec 2024', quote:'I wanted to take a moment to extend my gratitude and appreciation for all your incredible contributions towards GitHub Copilot throughout this year. Your hard work, dedication, and commitment have truly made a significant impact, and I couldn\'t be prouder of what we have achieved together. Let\'s continue to strive for excellence and make even greater strides in the upcoming years.', quotedBy:'Sakthi Mohan Kandaswamy, Engagement Portfolio Lead, Cognizant' },
+      { icon:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>', title:'GitHub Copilot Fusion Hackathon', detail:'Won 7th Place, Season 1', year:'Aug 2024', quote:'Mohan Prakasham , congratulations on winning the GitHub Copilot Fusion Hackathon - Season 1 award. Your passion and commitment to excellence have set you apart as a shining example for others to follow. You have pushed boundaries, inspired innovation, and shaped the digital world with your expertise and dedication. Your achievements inspire us all to reach for greater heights and strive for success in our own endeavors.', quotedBy:'Sankara Venkataraman, Portfolio Delivery Lead at Cognizant' },
+      { icon:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>', title:'Always Striving – Excellence in AI Skill Development', detail:'Cognizant Cheers Award', year:'Jun 2024', quote:'Mohan upskilled himself in the AI Code companion tool in the last 6 months and helped his peers as well to upskill in it and gave many demo to the key clients, took an extra mile and participated in the Hackathon conducted by Microsoft and cognizant academy and won 7th position in it. He always striving to delivery better for both account and Client. in parallel he was mentoring the team as well on the same.', quotedBy:'Sakthi Mohan Kandaswamy, Engagement Portfolio Lead at Cognizant' },
+      { icon:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>', title:'Platinum Award – Passion', detail:'Client Appreciation Award', year:'Sep 2019', quote:'Associate went above and beyond to support Client deliverable. Received multiple appreciation from the customer. The client considers him a very valuable asset for his both his technical and business knowledge and expertise.', quotedBy:'Makarand More, Senior Manager at Cognizant' },
+      { icon:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>', title:'Associate of the Quarter', detail:'Cognizant', year:'Q1 2019' },
       { icon:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>', title:'Spot Light Award', detail:'Remarkable contribution to Client (CIO) Visit', year:'' },
-      { icon:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>', title:'Associate of the Month', detail:'Cognizant Recognition', year:'' },
-      { icon:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>', title:'On the Spot Award (.NET)', detail:'Tata Consultancy Services Limited', year:'' },
+      { icon:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>', title:'Associate of the Month', detail:'Cognizant', year:'' },
+      { icon:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>', title:'On the Spot Award (.NET)', detail:'Tata Consultancy Services', year:'' },
     ];
 
     // ===== NARRATION SCRIPTS (first-person, ~30-45s each) =====
     const narrations = {
-      home: "Hi there, and welcome! I'm Mohan Prakasham — thanks for stopping by. I'm a Microsoft certified Azure AI Engineer with deep enterprise foundations. What drives me is building software that lasts — with sound architecture, code quality, performance, and security at the core. Today, I'm focused on the exciting frontier of AI — designing intelligent systems that combine large language models, cloud architecture, and real business value. So please, take your time and explore around! And wherever you see the 'Listen now' button, just click it — I'll personally walk you through that part of my journey. So glad to have you here!",
+      home: "Hi there, and welcome! I'm Mohan Prakasham — thanks for stopping by. I'm a software engineer driven by sound architecture, code quality, performance, and security. Today I'm focused on the intersection of AI and cloud engineering — building multi-agent systems, LLM integrations, and AI-assisted developer tooling for global enterprises, with an unbroken curiosity for what comes next: intelligent systems. So please, take your time and explore around! And wherever you see the 'Listen now' button, just click it — I'll personally walk you through that part of my journey. So glad to have you here!",
       about: "Over seventeen years, I've built enterprise software across insurance, healthcare, real estate, and retail. What drives me is taking a complex business problem and turning it into a well-architected solution — clean code, strong performance, and security baked in from day one. These days my real passion sits at the intersection of artificial intelligence and the cloud, building intelligent systems that deliver genuine business value, not just demos.",
       skills: "My technical foundation spans the full Microsoft dot-NET ecosystem — C-sharp, ASP-NET Core, Web API, and Entity Framework Core — combined with Python, FastAPI, and Angular for modern stacks. On the AI side, I work with Azure AI Foundry, Azure OpenAI, and multi-agent frameworks like PhiData. I'm also deeply hands-on with cloud — Azure Functions, APIM, identity systems like ForgeRock and OKTA, and CI/CD using Azure DevOps and Terraform.",
       certifications: "My currently active certification is the Microsoft Certified Azure AI Engineer Associate — that's the AI-102. Over the years, I've also earned the AZ-204 Azure Developer Associate, the AI-900 Azure AI Fundamentals, and two legacy MCTS certifications in dot-NET and WPF development. I believe in learning continuously, because this industry never stands still.",
@@ -1387,7 +1426,7 @@
           ? `<div class="inline-flex items-center gap-1.5 text-xs text-green-700 bg-green-50 border border-green-200 px-2 py-1 rounded-md font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>${c.date}</div>`
           : `<div class="inline-flex items-center gap-1.5 text-xs text-slate-600 bg-slate-100 border border-slate-200 px-2 py-1 rounded-md font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>${c.date}</div>`;
         const badge = `<div class="flex-shrink-0 transform group-hover:scale-105 transition-transform">
-               <img src="${c.img}" alt="${c.title}" class="w-20 h-20 object-contain" loading="lazy" />
+               <img src="${c.img}" alt="${c.title}" class="w-20 h-20 object-contain" loading="eager" />
              </div>`;
         return `<div class="group relative bg-gradient-to-br from-slate-50 to-white border border-slate-200 rounded-2xl p-6 hover:shadow-xl transition-all overflow-hidden">
           <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-50 to-transparent rounded-full -translate-y-12 translate-x-12 opacity-50 group-hover:opacity-100 transition-opacity"></div>
@@ -1417,8 +1456,7 @@
             </div>
             <div class="flex-1 min-w-0">
               <h4 class="font-semibold text-slate-900 text-sm mb-1 leading-tight">${a.title}</h4>
-              <p class="text-xs text-slate-600">${a.detail}</p>
-              ${a.year ? `<div class="text-xs text-slate-400 mt-1 font-medium">${a.year}</div>` : ''}
+              <p class="text-xs text-slate-600">${a.detail}${a.year ? ` <span class="text-slate-400 font-medium">· ${a.year}</span>` : ''}</p>
               ${a.quote ? `
                 <button onclick="openModal(${i})" class="mt-2 text-xs text-blue-600 hover:text-blue-800 flex items-center gap-1 font-medium transition-colors achievement-read-btn">
                   <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
