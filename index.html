@@ -1349,12 +1349,12 @@
     };
 
     const certifications = [
-      { id:'gh300', code:'GH-300', title:'GitHub Copilot',                       issuer:'Microsoft', date:'Active', active:true,  img:'https://raw.githubusercontent.com/mohanprakasham/mohanprakasham.github.io/main/github-copilot.svg' },
-      { id:'ai102', code:'AI-102', title:'Azure AI Engineer Associate',           issuer:'Microsoft', date:'Active', active:true,  img:'https://raw.githubusercontent.com/mohanprakasham/mohanprakasham.github.io/main/ai102-certification.png' },
-      { id:'az204', code:'AZ-204', title:'Azure Developer Associate',             issuer:'Microsoft', date:'Earned', active:false, img:'https://raw.githubusercontent.com/mohanprakasham/mohanprakasham.github.io/main/microsoft-certified-associate-badge.svg' },
-      { id:'ai900', code:'AI-900', title:'Azure AI Fundamentals',                 issuer:'Microsoft', date:'Earned', active:false, img:'https://raw.githubusercontent.com/mohanprakasham/mohanprakasham.github.io/main/microsoft-certified-fundamentals-badge.svg' },
-      { id:'70502', code:'70-502', title:'MCTS - WPF Application Development',   issuer:'Microsoft', date:'Legacy', active:false, img:'https://raw.githubusercontent.com/mohanprakasham/mohanprakasham.github.io/main/microsoft-certified-general-badge.svg' },
-      { id:'70536', code:'70-536', title:'MCTS - Application Dev Foundation',    issuer:'Microsoft', date:'Legacy', active:false, img:'https://raw.githubusercontent.com/mohanprakasham/mohanprakasham.github.io/main/microsoft-certified-general-badge.svg' },
+      { id:'gh300', code:'GH-300', title:'GitHub Copilot',                       issuer:'Microsoft', date:'Active', active:true,  img:'https://raw.githubusercontent.com/mohanprakasham/mohanprakasham.github.io/main/github-copilot.svg', desc:'Proficient in using GitHub Copilot as an AI pair-programmer. Generates code, writes tests, explains complex logic and accelerates development workflows through AI assistance.' },
+      { id:'ai102', code:'AI-102', title:'Azure AI Engineer Associate',           issuer:'Microsoft', date:'Active', active:true,  img:'https://raw.githubusercontent.com/mohanprakasham/mohanprakasham.github.io/main/ai102-certification.png', desc:'Designs, builds and deploys AI solutions on Azure, covering Azure OpenAI, Document Intelligence, AI Search, Speech and Vision services, with responsible AI practices in production environments.' },
+      { id:'ai900', code:'AI-900', title:'Azure AI Fundamentals',                 issuer:'Microsoft', date:'Active', active:true,  img:'https://raw.githubusercontent.com/mohanprakasham/mohanprakasham.github.io/main/microsoft-certified-fundamentals-badge.svg', desc:'Grounded in AI and machine learning concepts, Azure AI services and responsible AI principles. The foundation underpinning hands-on AI engineering practice.' },
+      { id:'az204', code:'AZ-204', title:'Azure Developer Associate',             issuer:'Microsoft', date:'Earned', active:false, img:'https://raw.githubusercontent.com/mohanprakasham/mohanprakasham.github.io/main/microsoft-certified-associate-badge.svg', desc:'Builds and deploys cloud-native applications on Azure. Covers Azure Functions, API integration, storage, security management and containerised solutions for scale.' },
+      { id:'70502', code:'70-502', title:'MCTS - WPF Application Development',   issuer:'Microsoft', date:'Legacy', active:false, img:'https://raw.githubusercontent.com/mohanprakasham/mohanprakasham.github.io/main/microsoft-certified-general-badge.svg', desc:'Builds rich Windows desktop applications using WPF. Covers layouts, data binding, animations and MVVM patterns for enterprise-grade desktop experiences.' },
+      { id:'70536', code:'70-536', title:'MCTS - Application Dev Foundation',    issuer:'Microsoft', date:'Legacy', active:false, img:'https://raw.githubusercontent.com/mohanprakasham/mohanprakasham.github.io/main/microsoft-certified-general-badge.svg', desc:'Strong command of core .NET Framework fundamentals including types, collections, threading, I/O, security and application lifecycle management.' },
     ];
 
     const projects = [
@@ -1428,22 +1428,26 @@
     function renderCerts() {
       document.getElementById('certGrid').innerHTML = certifications.map(c => {
         const statusBadge = c.active
-          ? `<div class="inline-flex items-center gap-1.5 text-xs text-green-700 bg-green-50 border border-green-200 px-2 py-1 rounded-md font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>${c.date}</div>`
-          : `<div class="inline-flex items-center gap-1.5 text-xs text-slate-600 bg-slate-100 border border-slate-200 px-2 py-1 rounded-md font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>${c.date}</div>`;
-        const badge = `<div class="flex-shrink-0 transform group-hover:scale-105 transition-transform">
-               <img src="${c.img}" alt="${c.title}" class="w-20 h-20 object-contain" loading="eager" />
-             </div>`;
-        return `<div class="group relative bg-gradient-to-br from-slate-50 to-white border border-slate-200 rounded-2xl p-6 hover:shadow-xl transition-all overflow-hidden">
-          <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-50 to-transparent rounded-full -translate-y-12 translate-x-12 opacity-50 group-hover:opacity-100 transition-opacity"></div>
-          <div class="relative flex items-start gap-4">
-            ${badge}
-            <div class="flex-1 min-w-0 pt-1">
-              <div class="text-xs font-medium text-slate-500 mb-1">${c.issuer}</div>
-              <div class="text-xs font-mono text-blue-600 font-semibold mb-1">${c.code}</div>
-              <h3 class="text-base font-semibold text-slate-900 leading-tight mb-3">${c.title}</h3>
-              ${statusBadge}
+          ? `<span class="inline-flex items-center gap-1 text-xs text-green-700 bg-green-50 border border-green-200 px-2 py-0.5 rounded-full font-medium"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>${c.date}</span>`
+          : `<span class="inline-flex items-center gap-1 text-xs text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full font-medium">${c.date}</span>`;
+        return `<div class="group relative bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-lg hover:border-slate-300 transition-all overflow-hidden flex flex-col">
+          <!-- Subtle background accent -->
+          <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-blue-50 to-transparent rounded-full -translate-y-8 translate-x-8 opacity-60 group-hover:opacity-100 transition-opacity"></div>
+          <!-- Top row: image + meta -->
+          <div class="relative flex items-center gap-3 mb-3">
+            <img src="${c.img}" alt="${c.title}" class="w-12 h-12 object-contain flex-shrink-0" loading="eager" />
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-mono text-blue-600 font-bold">${c.code}</span>
+                ${statusBadge}
+              </div>
+              <div class="text-xs text-slate-400 mt-0.5">${c.issuer}</div>
             </div>
           </div>
+          <!-- Title -->
+          <h3 class="relative text-sm font-semibold text-slate-900 leading-snug mb-2">${c.title}</h3>
+          <!-- Description -->
+          ${c.desc ? `<p class="relative text-[10px] text-slate-400 leading-relaxed">${c.desc}</p>` : ''}
         </div>`;
       }).join('');
     }
