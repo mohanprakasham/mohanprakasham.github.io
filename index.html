@@ -55,7 +55,7 @@
     "givenName": "Mohan",
     "familyName": "Prakasham",
     "jobTitle": "AI & Cloud Engineer",
-    "description": "Software engineer driven by code quality, performance, and an unbroken curiosity for what comes next — seventeen years of mission-critical delivery across insurance, healthcare, real estate, and retail, now turning toward intelligent systems.",
+    "description": "Software engineer driven by sound architecture, code quality, performance, and security; now focused on the intersection of AI and cloud engineering. Building multi-agent systems, LLM integrations, and AI-assisted developer tooling for global enterprises, with an unbroken curiosity for what comes next: intelligent systems.",
     "email": "mohan.leo18586@gmail.com",
     "telephone": "+91-900-303-4264",
     "address": {
@@ -84,7 +84,7 @@
       "C# Programming",
       "Python FastAPI",
       "Angular Framework",
-      "ForgeRock CIAM",
+      "Ping/ForgeRock CIAM",
       "OKTA Identity Management",
       "Azure Functions",
       "Microservices Architecture",
@@ -422,17 +422,10 @@
       #contact a[href]:after { content: "" !important; }
 
       /* === SKILLS SECTION — PDF SHOWS ALL CATEGORIES === */
-      /* Hide the interactive tab buttons (no point in PDF) */
       #skills #skillTabs { display: none !important; }
-      /* Hide the white box container that wraps the active tab content */
-      #skills .bg-white.border.border-slate-200.rounded-2xl.p-8 { display: none !important; }
-      /* Hide the dynamically-rendered active tab grid (we'll show all categories instead) */
       #skills #skillsGrid { display: none !important; }
-      /* Show our print-only all-categories block */
       #printAllSkills { display: block !important; }
-      /* Hide the Expert/Advanced legend (we add it differently per category) */
       #skills .mt-6.text-sm.text-slate-500 { display: none !important; }
-      /* Compact skill chip styling for PDF */
       .print-skill-chip {
         display: inline-block !important;
         padding: 2px 8px !important;
@@ -443,10 +436,16 @@
         background: #f8fafc !important;
         color: #0f172a !important;
       }
+      .print-skill-chip::before {
+        content: "● ";
+        font-size: 7pt !important;
+        color: #cbd5e1 !important;
+        vertical-align: middle !important;
+      }
+      .print-skill-chip.expert::before {
+        color: #0f172a !important;
+      }
       .print-skill-chip.expert {
-        background: #0f172a !important;
-        color: white !important;
-        border-color: #0f172a !important;
         font-weight: 600 !important;
       }
       .print-skill-category {
@@ -654,15 +653,15 @@
         font-weight: 400 !important;
         display: inline !important;
       }
+      body.ats-print-mode .print-skill-chip::before { content: "" !important; }
       body.ats-print-mode .print-skill-chip::after { content: ", "; color: #000 !important; }
       body.ats-print-mode .print-skill-chip:last-child::after { content: ""; }
-      /* Expert skills marked with bold + asterisk for clarity in plain-text format */
       body.ats-print-mode .print-skill-chip.expert {
         font-weight: 700 !important;
         text-decoration: none !important;
       }
       body.ats-print-mode .print-skill-chip.expert::before {
-        content: "";
+        content: "" !important;
       }
       /* Skills legend — plain text format */
       body.ats-print-mode #printAllSkills > div:last-child {
@@ -929,19 +928,11 @@
         <a href="#achievements" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-md">Achievements</a>
         <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-md">Contact</a>
       </div>
-      <div class="px-4 py-3 border-t border-slate-100 flex gap-2">
-        <button onclick="printATSPDF(); closeMobileMenu();" class="flex-1 py-2.5 text-sm font-medium text-center bg-slate-100 text-slate-800 rounded-md hover:bg-slate-200 flex items-center justify-center gap-1.5">
+      <div class="px-4 py-3 border-t border-slate-100">
+        <button onclick="printATSPDF(); closeMobileMenu();" class="w-full py-2.5 text-sm font-medium bg-slate-900 text-white rounded-md hover:bg-slate-800 flex items-center justify-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
-          Resume
+          Download Resume
         </button>
-        <a href="https://www.linkedin.com/in/mohan-prakasham/" target="_blank" rel="noopener" onclick="closeMobileMenu()" class="flex-1 py-2.5 text-sm font-medium text-center bg-[#0A66C2] text-white rounded-md flex items-center justify-center gap-1.5">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          LinkedIn
-        </a>
-        <a href="#contact" onclick="closeMobileMenu()" class="flex-1 py-2.5 text-sm font-medium text-center bg-slate-900 text-white rounded-md flex items-center justify-center gap-1.5">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          Contact
-        </a>
       </div>
     </div>
   </nav>
@@ -1022,7 +1013,7 @@
             <span id="typingText" class="typing-cursor font-medium text-slate-800">AI & Cloud Engineer</span>
           </p>
           <p class="text-lg md:text-xl text-slate-700 max-w-2xl mb-6 leading-relaxed font-normal">
-            Software engineer driven by <span class="text-slate-900 font-semibold">sound architecture</span>, <span class="text-slate-900 font-semibold">code quality</span>, <span class="text-slate-900 font-semibold">performance</span>, and <span class="text-slate-900 font-semibold">security</span> — now focused on the intersection of <span class="text-blue-600 font-semibold">AI and cloud engineering</span>. Building multi-agent systems, LLM integrations, and AI-assisted developer tooling for global enterprises, with an unbroken curiosity for what comes next: <span class="text-blue-600 font-semibold">intelligent systems</span>.
+            Software engineer driven by <span class="text-slate-900 font-semibold">sound architecture</span>, <span class="text-slate-900 font-semibold">code quality</span>, <span class="text-slate-900 font-semibold">performance</span>, and <span class="text-slate-900 font-semibold">security</span>, now focused on the intersection of <span class="text-blue-600 font-semibold">AI and cloud engineering</span>. Building multi-agent systems, LLM integrations, and AI-assisted developer tooling for global enterprises, with an unbroken curiosity for what comes next: <span class="text-blue-600 font-semibold">intelligent systems</span>.
           </p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 mt-2 border-t border-slate-200">
             <div><div class="text-3xl font-bold text-slate-900">17+</div><div class="text-sm text-slate-500 mt-1">Years Experience</div></div>
@@ -1053,7 +1044,7 @@
               <div class="space-y-4 pt-4 border-t border-slate-100">
                 <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-md bg-slate-50 flex items-center justify-center flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2" fill="#334155" class="ai-chip-bg"/><line x1="5" y1="9" x2="2" y2="9"/><line x1="5" y1="15" x2="2" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/><line x1="9" y1="5" x2="9" y2="2"/><line x1="15" y1="5" x2="15" y2="2"/><line x1="9" y1="22" x2="9" y2="19"/><line x1="15" y1="22" x2="15" y2="19"/><text x="12" y="13.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="800" fill="white" stroke="none" style="fill:white" class="ai-chip-label">AI</text></svg></div><div class="flex-1"><div class="text-sm font-medium text-slate-900">AI & Multi-Agent Systems</div><div class="text-xs text-slate-500">Azure AI · Llama · PhiData</div></div></div>
                 <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-md bg-slate-50 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0 0-9h-1.8A7 7 0 1 0 4 15.9"/></svg></div><div class="flex-1"><div class="text-sm font-medium text-slate-900">Cloud Architecture</div><div class="text-xs text-slate-500">Azure · PCF · Microservices</div></div></div>
-                <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-md bg-slate-50 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="flex-1"><div class="text-sm font-medium text-slate-900">Identity & Access</div><div class="text-xs text-slate-500">ForgeRock · OKTA · Azure AD</div></div></div>
+                <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-md bg-slate-50 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="flex-1"><div class="text-sm font-medium text-slate-900">Identity & Access</div><div class="text-xs text-slate-500">Ping/ForgeRock · OKTA · Azure AD</div></div></div>
                 <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-md bg-slate-50 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><div class="flex-1"><div class="text-sm font-medium text-slate-900">Full-Stack Development</div><div class="text-xs text-slate-500">.NET · Python · Angular</div></div></div>
               </div>
               <div class="mt-6 pt-6 border-t border-slate-100 flex items-center gap-2">
@@ -1080,7 +1071,7 @@
         </div>
         <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6 tracking-tight">Engineering enterprise solutions at scale.</h2>
         <p class="text-lg text-slate-600 leading-relaxed">
-          Specialized in <span class="text-slate-900 font-medium">Azure AI Engineering</span>, cloud-native architecture, and full-stack development, with a proven track record of transforming complex business requirements into scalable, secure, and high-performance solutions across insurance, healthcare, real estate, and retail.
+          Specialized in <span class="text-slate-900 font-medium">AI & Cloud Engineer</span>, cloud-native architecture, and full-stack development, with a proven track record of transforming complex business requirements into scalable, secure, and high-performance solutions across insurance, healthcare, real estate, and retail.
         </p>
       </div>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="competencies"></div>
@@ -1098,15 +1089,17 @@
             Listen now
           </button>
         </div>
-        <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6 tracking-tight">A comprehensive technology stack.</h2>
+        <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4 tracking-tight">A comprehensive technology stack.</h2>
         <p class="text-lg text-slate-600">From cutting-edge AI frameworks to enterprise .NET ecosystems, built up over 17 years of hands-on delivery.</p>
       </div>
-      <div class="flex flex-wrap gap-2 mb-8" id="skillTabs"></div>
-      <div class="bg-white border border-slate-200 rounded-2xl p-8">
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3" id="skillsGrid"></div>
-      </div>
-      <!-- Print-only: all skill categories shown together for PDF -->
+
+      <!-- Two-column split -->
+      <div class="grid md:grid-cols-2 gap-6" id="skillsGrid"></div>
+
+      <!-- Print-only -->
       <div id="printAllSkills" style="display: none;"></div>
+
+      <!-- Legend -->
       <div class="mt-6 text-sm text-slate-500 flex items-center gap-4 flex-wrap">
         <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span> Expert</div>
         <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span> Advanced</div>
@@ -1340,12 +1333,12 @@
     ];
 
     const skillCategories = {
-      ai: { label: 'AI & Cloud', skills: [{name:'Azure AI Foundry',level:'Expert'},{name:'Azure OpenAI Service',level:'Expert'},{name:'Multi-Agent AI',level:'Expert'},{name:'PhiData Framework',level:'Advanced'},{name:'LLM Integration (Llama, Groq)',level:'Advanced'},{name:'RAG Patterns',level:'Advanced'},{name:'GitHub Copilot',level:'Expert'},{name:'Azure Functions',level:'Expert'},{name:'Azure APIM',level:'Expert'},{name:'Pivotal Cloud Foundry',level:'Advanced'},{name:'Document Intelligence',level:'Advanced'},{name:'Azure AI Search',level:'Advanced'}]},
-      backend: { label: 'Backend & Languages', skills: [{name:'C# / .NET 10',level:'Expert'},{name:'Python',level:'Advanced'},{name:'ASP.NET Core',level:'Expert'},{name:'Web API',level:'Expert'},{name:'FastAPI',level:'Advanced'},{name:'WCF',level:'Expert'},{name:'Entity Framework Core',level:'Expert'},{name:'LINQ',level:'Expert'},{name:'Windows Services',level:'Expert'},{name:'SQL / PL/SQL',level:'Expert'},{name:'REST / OAuth 2.0',level:'Expert'},{name:'ODATA / RETS',level:'Advanced'}]},
-      frontend: { label: 'Frontend & UI', skills: [{name:'Angular v20+',level:'Expert'},{name:'TypeScript',level:'Expert'},{name:'JavaScript',level:'Expert'},{name:'HTML / CSS',level:'Expert'},{name:'WPF / XAML',level:'Expert'},{name:'ASP.NET MVC 5',level:'Expert'},{name:'Node.js',level:'Advanced'},{name:'jQuery / AJAX',level:'Expert'},{name:'Silverlight',level:'Expert'},{name:'Windows Forms',level:'Expert'}]},
-      data: { label: 'Data & Databases', skills: [{name:'SQL Server 2022',level:'Expert'},{name:'Oracle 11g',level:'Expert'},{name:'ElasticSearch',level:'Expert'},{name:'LanceDB',level:'Advanced'},{name:'ChromaDB',level:'Advanced'},{name:'Kafka',level:'Advanced'},{name:'Redis Cache',level:'Advanced'},{name:'SSIS',level:'Expert'},{name:'Kibana / Logstash',level:'Advanced'}]},
-      devops: { label: 'DevOps & IAM', skills: [{name:'Azure DevOps',level:'Expert'},{name:'Terraform',level:'Advanced'},{name:'Jenkins',level:'Expert'},{name:'GitHub',level:'Expert'},{name:'ForgeRock IAM',level:'Expert'},{name:'OKTA CIAM',level:'Expert'},{name:'Azure Active Directory',level:'Expert'},{name:'Google Apigee',level:'Advanced'},{name:'Veracode / Fortify',level:'Expert'},{name:'App Insights / Splunk',level:'Expert'}]},
-      testing: { label: 'Testing & Tools', skills: [{name:'Xunit / Nunit',level:'Expert'},{name:'Moq',level:'Expert'},{name:'MS Test / Fakes',level:'Expert'},{name:'Postman / Newman',level:'Expert'},{name:'NeoLoad',level:'Advanced'},{name:'ANTS Profiler',level:'Expert'},{name:'SoapUI',level:'Advanced'},{name:'Visual Studio 2022',level:'Expert'},{name:'WhiteSource',level:'Advanced'}]},
+      ai: { label: 'AI & Cloud', skills: [{name:'Azure AI Foundry',level:'Expert'},{name:'Azure OpenAI Service',level:'Expert'},{name:'Multi-Agent AI',level:'Expert'},{name:'PhiData Framework',level:'Advanced'},{name:'LLM Integration (Llama, Groq)',level:'Expert'},{name:'RAG Patterns',level:'Expert'},{name:'GitHub Copilot',level:'Expert'},{name:'Azure Functions',level:'Expert'},{name:'Azure APIM',level:'Expert'},{name:'Pivotal Cloud Foundry',level:'Advanced'},{name:'Document Intelligence',level:'Advanced'},{name:'Azure AI Search',level:'Advanced'}]},
+      backend: { label: 'Backend & Languages', skills: [{name:'C# / .NET 10',level:'Expert'},{name:'Python',level:'Expert'},{name:'ASP.NET Core',level:'Expert'},{name:'Web API',level:'Expert'},{name:'FastAPI',level:'Expert'},{name:'WCF',level:'Advanced'},{name:'Entity Framework Core',level:'Expert'},{name:'LINQ',level:'Expert'},{name:'Windows Services',level:'Advanced'},{name:'SQL / PL/SQL',level:'Expert'},{name:'REST / OAuth 2.0',level:'Expert'},{name:'ODATA / RETS',level:'Expert'}]},
+      frontend: { label: 'Frontend & UI', skills: [{name:'Angular v20+',level:'Expert'},{name:'TypeScript',level:'Expert'},{name:'JavaScript',level:'Advanced'},{name:'HTML / CSS',level:'Advanced'},{name:'WPF / XAML',level:'Advanced'},{name:'ASP.NET MVC 5',level:'Advanced'},{name:'Node.js',level:'Advanced'},{name:'jQuery / AJAX',level:'Advanced'},{name:'Silverlight',level:'Advanced'},{name:'Windows Forms',level:'Advanced'}]},
+      data: { label: 'Data & Databases', skills: [{name:'SQL Server 2022',level:'Expert'},{name:'Oracle 11g',level:'Expert'},{name:'ElasticSearch',level:'Expert'},{name:'LanceDB',level:'Advanced'},{name:'ChromaDB',level:'Advanced'},{name:'Kafka',level:'Advanced'},{name:'Redis Cache',level:'Expert'},{name:'SSIS',level:'Expert'},{name:'Kibana / Logstash',level:'Advanced'}]},
+      devops: { label: 'DevOps & IAM', skills: [{name:'Azure DevOps',level:'Expert'},{name:'Terraform',level:'Expert'},{name:'Jenkins',level:'Advanced'},{name:'GitHub',level:'Advanced'},{name:'Ping / ForgeRock',level:'Expert'},{name:'OKTA CIAM',level:'Advanced'},{name:'Azure Active Directory',level:'Expert'},{name:'Google Apigee',level:'Advanced'},{name:'Veracode / Fortify',level:'Advanced'},{name:'App Insights / Splunk',level:'Expert'}]},
+      testing: { label: 'Testing & Tools', skills: [{name:'Xunit / Nunit',level:'Expert'},{name:'Moq',level:'Expert'},{name:'MS Test / Fakes',level:'Expert'},{name:'Postman / Newman',level:'Expert'},{name:'NeoLoad',level:'Advanced'},{name:'ANTS Profiler',level:'Advanced'},{name:'SoapUI',level:'Advanced'},{name:'Visual Studio 2022',level:'Expert'},{name:'VS Code',level:'Expert'},{name:'WhiteSource',level:'Advanced'}]},
     };
 
     const certifications = [
@@ -1358,7 +1351,7 @@
     ];
 
     const projects = [
-      { title:'ForgeRock CIAM API Migration', client:'Royal London Group, UK', role:'Senior Full Stack Engineer', period:'Jan 2023 – Present', teamSize:15, current:true, employer:'Cognizant Technology Solutions', aiTools:['GitHub Copilot','GitHub Copilot Agent'], tech:['Azure Functions','C#','.NET Core','ForgeRock IAM','APIM','Terraform','Azure DevOps'], description:'Comprehensive Customer Identity and Access Management (CIAM) solution managing identity and access for all internal and external applications within RLG. Covers registration, login, user management, and authentication using ForgeRock capabilities.', highlights:['Designed and developed CIAM services using Azure Functions, APIM, KeyVault, App Insights, and App Registration','Architected, developed, and deployed ForgeRock Journey enhancing authentication processes','Implemented unit tests using Moq achieving superior code metrics','Developed CI/CD pipelines using Azure DevOps YAML and Terraform scripts','Served as SME for MI stats from ForgeRock IAM cloud using PowerShell and REST APIs','Managed production support using ServiceNow, Splunk, and Azure App Insights','Built a custom GitHub Copilot AI Agent (modernize-ping-script) to accelerate migration of legacy PingOne AIC scripted decision nodes to the next-generation scripting engine, embedding CIAM migration expertise, binding transformation mappings, and validation guardrails directly into developer workflows','The agent standardised migration practices across the team, reduced manual research effort, preserved business logic integrity, and established a reusable AI-assisted modernization capability for future Ping initiatives'] },
+      { title:'Ping/ForgeRock CIAM API Migration', client:'Royal London Group, UK', role:'Senior Full Stack Engineer', period:'Jan 2023 – Present', teamSize:15, current:true, employer:'Cognizant Technology Solutions', aiTools:['GitHub Copilot','GitHub Copilot Agent'], tech:['Azure Functions','C#','.NET Core','ForgeRock IAM','APIM','Terraform','Azure DevOps'], description:'Comprehensive Customer Identity and Access Management (CIAM) solution managing identity and access for all internal and external applications within RLG. Covers registration, login, user management, and authentication using ForgeRock capabilities.', highlights:['Designed and developed CIAM services using Azure Functions, APIM, KeyVault, App Insights, and App Registration','Architected, developed, and deployed ForgeRock Journey enhancing authentication processes','Implemented unit tests using Moq achieving superior code metrics','Developed CI/CD pipelines using Azure DevOps YAML and Terraform scripts','Served as SME for MI stats from ForgeRock IAM cloud using PowerShell and REST APIs','Managed production support using ServiceNow, Splunk, and Azure App Insights','Built a custom GitHub Copilot AI Agent (modernize-ping-script) to accelerate migration of legacy PingOne AIC scripted decision nodes to the next-generation scripting engine, embedding CIAM migration expertise, binding transformation mappings, and validation guardrails directly into developer workflows','The agent standardised migration practices across the team, reduced manual research effort, preserved business logic integrity, and established a reusable AI-assisted modernization capability for future Ping initiatives'] },
       { title:'AI-Powered Vendor Risk Scoring & Contract Compliance Monitor', client:'Codex Hackathon 2026 (Internal)', role:'AI-Augmented Engineer', period:'Jun 2026', teamSize:1, hackathon:true, employer:'Cognizant Technology Solutions', aiTools:['OpenAI Codex'], tech:['Multi-Agent AI','Angular','REST APIs','Dashboard UI'], description:'Intelligent vendor management platform using AI agents to continuously assess vendor risk across financial health, cybersecurity posture, SLA adherence, and contract compliance. Built with AI-assisted development using OpenAI Codex to accelerate solution design, agent orchestration, and full-stack development.', highlights:['Designed and developed an intelligent vendor management platform using AI agents for continuous vendor risk assessment','Implemented a multi-agent architecture comprising Risk Assessment, Cybersecurity, Contract Compliance, SLA Monitoring, Reporting, and Orchestration agents','Built a dashboard-driven solution generating vendor risk scorecards, detecting SLA breaches, and identifying compliance gaps','Provided actionable recommendations for risk mitigation through automated executive reporting','Leveraged OpenAI Codex throughout to accelerate solution design, agent orchestration, API integration, and full-stack development'] },
       { title:'OneEV Smart Charge: AI-Powered EV Charging Coordination', client:'Cognizant Challenge (Internal)', role:'AI-Augmented Engineer', period:'Aug 2025', teamSize:1, hackathon:true, employer:'Cognizant Technology Solutions', aiTools:['GitHub Copilot','OpenAI GPT-4','Azure OpenAI'], tech:['Python','Flask','Flask-RESTX','Angular 20','Angular Material','TypeScript','RxJS','SCSS','Azure App Service'], description:'Full-stack, AI-enhanced communication platform built end-to-end using GitHub Copilot as the primary AI pair-programmer for the Cognizant "Vibe Coding with GitHub Copilot" challenge. Solves real-world EV charging coordination problems in a corporate office environment (Cognizant India), eliminating the pain point of associates walking to check charger availability by replacing it with a digital coordination layer.', highlights:['Integrated OpenAI GPT-4 Turbo to generate polite, culturally-aware (Indian office context) messages for charging coordination between colleagues','Built a live wait-queue system with join/leave APIs, position tracking, urgency levels, and automated notifications','Designed 15+ AI prompting strategies covering queue optimisation, timeout management, fairness monitoring, and smart rescheduling','Designed clean RESTful endpoints using Flask blueprints with auto-generated Swagger/OpenAPI documentation via Flask-RESTX','Built mobile-first Angular 20 SPA with Angular Material components, reactive RxJS data streams, and polling-based real-time updates','Seamlessly supports both standard OpenAI API and Azure OpenAI endpoint via environment variables, no code changes needed','Implemented graceful AI degradation with mock responses when API key is unavailable, enabling demo-ready offline usage','Leveraged GitHub Copilot throughout: scaffolding Flask blueprints, Angular components, TypeScript services, and complex prompt templates'] },
       { title:'ISA – Fund Suggestions using Multi-Agent AI', client:'Royal London Group, UK', role:'Senior Full Stack Engineer', period:'Feb 2025', teamSize:6, featured:true, employer:'Cognizant Technology Solutions', aiTools:['Groq AI','Meta Llama','PhiData','GitHub Copilot'], tech:['Python','FastAPI','Angular','Yahoo Finance'], description:'Innovative ISA Portal leveraging advanced Multi-Agent AI technology with chatbots providing personalized fund portfolio guidance. Customers receive intelligent, real-time investment recommendations tailored to their financial goals.', highlights:['Developed ISA Portal using Python and FastAPI for robust API endpoints','Implemented PhiData Framework to manage multi-agent workflows','Integrated Groq AI to connect with Meta Llama LLMs for personalized suggestions','Utilized Yahoo Finance tools for fund analysis based on risk, period, and contribution parameters','Demonstrated POC during client CXO visit to Chennai ODC, showcasing project impact'] },
@@ -1372,7 +1365,7 @@
     const achievements = [
       { icon:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>', title:'Spirit of Royal London (SoRL) CEO Award', detail:'Royal London Group', year:'Jul 2026' },
       { icon:'<rect x="5" y="5" width="14" height="14" rx="2" fill="#334155" class="ai-chip-bg"/><line x1="5" y1="9" x2="2" y2="9"/><line x1="5" y1="15" x2="2" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/><line x1="9" y1="5" x2="9" y2="2"/><line x1="15" y1="5" x2="15" y2="2"/><line x1="9" y1="22" x2="9" y2="19"/><line x1="15" y1="22" x2="15" y2="19"/><text x="12" y="13.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="800" fill="white" stroke="none" style="fill:white" class="ai-chip-label">AI</text>', title:'Daring to Innovate – AI Champion', detail:'Cognizant Cheers Award', year:'Aug 2026', quote:'Mohan has consistently demonstrated exceptional technical leadership and commitment to team success. As one of the key developers in the team, he has played a pivotal role in delivering value-added solutions for both internal initiatives and client projects. Beyond his individual contributions, Mohan has been instrumental in mentoring junior developers, guiding their technical growth, and overseeing GenAI training initiatives to build team capability. During the recent client visit, Mohan served as an AI Coach, providing hands-on mentoring and leadership that enabled the team to successfully complete the hackathon and showcase innovative AI-driven solutions. His ability to inspire, guide, and elevate the performance of others has had a lasting impact on both the team and the client. In addition, he continues to play a critical role in supporting project staffing needs by identifying and recommending the right talent to meet evolving project demands. His combination of technical excellence, leadership, mentorship, and commitment to organizational growth makes him highly deserving of this recognition.', quotedBy:'Sakthi Mohan Kandaswamy, Engagement Portfolio Lead at Cognizant' },
-      { icon:'<rect x="5" y="5" width="14" height="14" rx="2" fill="#334155" class="ai-chip-bg"/><line x1="5" y1="9" x2="2" y2="9"/><line x1="5" y1="15" x2="2" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/><line x1="9" y1="5" x2="9" y2="2"/><line x1="15" y1="5" x2="15" y2="2"/><line x1="9" y1="22" x2="9" y2="19"/><line x1="15" y1="22" x2="15" y2="19"/><text x="12" y="13.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="800" fill="white" stroke="none" style="fill:white" class="ai-chip-label">AI</text>', title:'Raising the Bar – Driving Growth & Knowledge', detail:'Cognizant Cheers Award', year:'Dec 2025', quote:'It is with great pride that I nominate Mohan, recognising his outstanding and multifaceted contributions throughout the year. Mohan has been a driving force in elevating our team\'s capabilities, mentoring numerous PAT members and guiding them through targeted technology upskilling for project excellence. He played a pivotal role in enabling junior developers to establish the GHCP use case repository library—a resource that has garnered high praise from both Cognizant leadership and our clients. A passionate learner, Mohan has proactively upskilled himself on cutting-edge GenAI tools and has achieved external certifications, including AI-900, GitHub Copilot – Dot Net Developer, and Prompt Engineering – Dot Net. Beyond his personal growth, he has generously volunteered to spearhead Agentic AI knowledge-sharing sessions—such as the Know-to-Grow series—benefiting teams across accounts and earning widespread appreciation. Mohan\'s stellar contribution to the Vibe Coding initiative and his active role in the Enspire Event, where he helped showcase the Agentic AI use case to Cognizant\'s senior leadership, have further cemented his reputation as an innovator and leader. His dedication, enthusiasm for learning, and commitment to team success make him an invaluable asset to our organisation. I am confident that Mohan will continue to deliver exceptional impact in the years ahead.', quotedBy:'Sakthi Mohan Kandaswamy, Engagement Portfolio Lead at Cognizant' },
+      { icon:'<rect x="5" y="5" width="14" height="14" rx="2" fill="#334155" class="ai-chip-bg"/><line x1="5" y1="9" x2="2" y2="9"/><line x1="5" y1="15" x2="2" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/><line x1="9" y1="5" x2="9" y2="2"/><line x1="15" y1="5" x2="15" y2="2"/><line x1="9" y1="22" x2="9" y2="19"/><line x1="15" y1="22" x2="15" y2="19"/><text x="12" y="13.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="800" fill="white" stroke="none" style="fill:white" class="ai-chip-label">AI</text>', title:'Raising the Bar – Driving Growth & Knowledge', detail:'Cognizant Cheers Award', year:'Dec 2025', quote:'It is with great pride that I nominate Mohan, recognising his outstanding and multifaceted contributions throughout the year. Mohan has been a driving force in elevating our team\'s capabilities, mentoring numerous PAT members and guiding them through targeted technology upskilling for project excellence. He played a pivotal role in enabling junior developers to establish the GHCP use case repository library, a resource that has garnered high praise from both Cognizant leadership and our clients. A passionate learner, Mohan has proactively upskilled himself on cutting-edge GenAI tools and has achieved external certifications, including AI-900, GitHub Copilot – Dot Net Developer, and Prompt Engineering – Dot Net. Beyond his personal growth, he has generously volunteered to spearhead Agentic AI knowledge-sharing sessions—such as the Know-to-Grow series—benefiting teams across accounts and earning widespread appreciation. Mohan\'s stellar contribution to the Vibe Coding initiative and his active role in the Enspire Event, where he helped showcase the Agentic AI use case to Cognizant\'s senior leadership, have further cemented his reputation as an innovator and leader. His dedication, enthusiasm for learning, and commitment to team success make him an invaluable asset to our organisation. I am confident that Mohan will continue to deliver exceptional impact in the years ahead.', quotedBy:'Sakthi Mohan Kandaswamy, Engagement Portfolio Lead at Cognizant' },
       { icon:'<rect x="5" y="5" width="14" height="14" rx="2" fill="#334155" class="ai-chip-bg"/><line x1="5" y1="9" x2="2" y2="9"/><line x1="5" y1="15" x2="2" y2="15"/><line x1="19" y1="9" x2="22" y2="9"/><line x1="19" y1="15" x2="22" y2="15"/><line x1="9" y1="5" x2="9" y2="2"/><line x1="15" y1="5" x2="15" y2="2"/><line x1="9" y1="22" x2="9" y2="19"/><line x1="15" y1="22" x2="15" y2="19"/><text x="12" y="13.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="800" fill="white" stroke="none" style="fill:white" class="ai-chip-label">AI</text>', title:'Raising the Bar – GenAI Champion', detail:'Cognizant Cheers Award', year:'Dec 2024', quote:'I wanted to take a moment to extend my gratitude and appreciation for all your incredible contributions towards GitHub Copilot throughout this year. Your hard work, dedication, and commitment have truly made a significant impact, and I couldn\'t be prouder of what we have achieved together. Let\'s continue to strive for excellence and make even greater strides in the upcoming years.', quotedBy:'Sakthi Mohan Kandaswamy, Engagement Portfolio Lead, Cognizant' },
       { icon:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>', title:'GitHub Copilot Fusion Hackathon', detail:'Won 7th Place, Season 1', year:'Aug 2024', quote:'Mohan Prakasham , congratulations on winning the GitHub Copilot Fusion Hackathon - Season 1 award. Your passion and commitment to excellence have set you apart as a shining example for others to follow. You have pushed boundaries, inspired innovation, and shaped the digital world with your expertise and dedication. Your achievements inspire us all to reach for greater heights and strive for success in our own endeavors.', quotedBy:'Sankara Venkataraman, Portfolio Delivery Lead at Cognizant' },
       { icon:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>', title:'Always Striving – Excellence in AI Skill Development', detail:'Cognizant Cheers Award', year:'Jun 2024', quote:'Mohan upskilled himself in the AI Code companion tool in the last 6 months and helped his peers as well to upskill in it and gave many demo to the key clients, took an extra mile and participated in the Hackathon conducted by Microsoft and cognizant academy and won 7th position in it. He always striving to delivery better for both account and Client. in parallel he was mentoring the team as well on the same.', quotedBy:'Sakthi Mohan Kandaswamy, Engagement Portfolio Lead at Cognizant' },
@@ -1387,9 +1380,9 @@
     const narrations = {
       home: "Hi there, and welcome! I'm Mohan Prakasham — thanks for stopping by. I'm a software engineer driven by sound architecture, code quality, performance, and security. Today I'm focused on the intersection of AI and cloud engineering — building multi-agent systems, LLM integrations, and AI-assisted developer tooling for global enterprises, with an unbroken curiosity for what comes next: intelligent systems. So please, take your time and explore around! And wherever you see the 'Listen now' button, just click it — I'll personally walk you through that part of my journey. So glad to have you here!",
       about: "Over seventeen years, I've built enterprise software across insurance, healthcare, real estate, and retail. What drives me is taking a complex business problem and turning it into a well-architected solution — clean code, strong performance, and security baked in from day one. These days my real passion sits at the intersection of artificial intelligence and the cloud, building intelligent systems that deliver genuine business value, not just demos.",
-      skills: "My technical foundation spans the full Microsoft dot-NET ecosystem — C-sharp, ASP-NET Core, Web API, and Entity Framework Core — combined with Python, FastAPI, and Angular for modern stacks. On the AI side, I work with Azure AI Foundry, Azure OpenAI, and multi-agent frameworks like PhiData. I'm also deeply hands-on with cloud — Azure Functions, APIM, identity systems like ForgeRock and OKTA, and CI/CD using Azure DevOps and Terraform.",
-      certifications: "My currently active certification is the Microsoft Certified Azure AI Engineer Associate — that's the AI-102. Over the years, I've also earned the AZ-204 Azure Developer Associate, the AI-900 Azure AI Fundamentals, and two legacy MCTS certifications in dot-NET and WPF development. I believe in learning continuously, because this industry never stands still.",
-      experience: "Right now, I'm leading the ForgeRock CIAM migration for Royal London Group, the UK's largest mutual. I've also delivered a multi-agent AI proof-of-concept for ISA fund recommendations there, using PhiData, Groq, and Meta Llama. Before this, I led the OKTA migration for Premera Blue Cross in the US, and spent five years building the Trestle real estate platform for CoreLogic. Earlier in my career at Tata Consultancy Services, I worked on the Nordic Front Office Solution for Royal and Sun Alliance across both Copenhagen and Stockholm. Each project has taught me something new about scale, security, or intelligent design.",
+      skills: "My technical foundation spans the full Microsoft dot-NET ecosystem — C-sharp, ASP-NET Core, Web API, and Entity Framework Core — combined with Python, FastAPI, and Angular for modern stacks. On the AI side, I work with Azure AI Foundry, Azure OpenAI, and multi-agent frameworks like PhiData. I'm also deeply hands-on with cloud — Azure Functions, APIM, identity systems like Ping/ForgeRock and OKTA, and CI/CD using Azure DevOps and Terraform.",
+      certifications: "My currently active certification is the Microsoft Certified Azure AI Engineer Associate — that's the AI-102, GitHub Copilot that's the GH-300. Over the years, I've also earned the AZ-204 Azure Developer Associate, the AI-900 Azure AI Fundamentals, and two legacy MCTS certifications in dot-NET and WPF development. I believe in learning continuously, because this industry never stands still.",
+      experience: "Right now, I'm leading the Ping/ForgeRock CIAM migration for Royal London Group, the UK's largest mutual. I've also delivered a multi-agent AI proof-of-concept for ISA fund recommendations there, using PhiData, Groq, and Meta Llama. Before this, I led the OKTA migration for Premera Blue Cross in the US, and spent five years building the Trestle real estate platform for CoreLogic. Earlier in my career at Tata Consultancy Services, I worked on the Nordic Front Office Solution for Royal and Sun Alliance across both Copenhagen and Stockholm. Each project has taught me something new about scale, security, or intelligent design.",
       achievements: "I've been fortunate to be recognised at every stage of my journey, and the recognitions have only grown more meaningful over time. Most recently, in July 2026, I received the Spirit of Royal London CEO Award, presented directly by Royal London Group's CEO Barry O'Dwyer and COO Peter Josse, for my contributions to AI and GitHub Copilot adoption. Also in 2026, I was honoured with the Daring to Innovate AI Champion award at Cognizant, recognising my technical leadership, mentoring of junior developers, and my role as an AI Coach during the client visit hackathon. In December 2025, I received the Raising the Bar award for Driving Growth and Knowledge, for leading GenAI upskilling initiatives, the Know-to-Grow Agentic AI sessions, and the Vibe Coding and Enspire events. In 2024, I was recognised three times — as GenAI Champion for my GitHub Copilot contributions, with the Excellence in AI Skill Development award, and by placing seventh in the GitHub Copilot Fusion Hackathon Season One. Earlier in my career, I received the Platinum Award for client impact, Associate of the Quarter, and the On the Spot Award at Tata Consultancy Services. Each recognition reflects not just individual effort, but a genuine commitment to elevating the people and teams around me.",
       contact: "If you're working on something exciting in AI — and you think I could help bring it to life — I'd love to connect! I'm actively seeking AI engineering roles, multi-agent system development, and AI architecture consulting opportunities. You can reach me by email, by phone, or through LinkedIn — all the links are right here on this page. Let's build something intelligent together. Thank you for taking the time to explore my portfolio!"
     };
@@ -1410,13 +1403,54 @@
         </div>`).join('');
     }
     let currentSkillCategory = 'ai';
-    function renderSkillTabs() {
-      document.getElementById('skillTabs').innerHTML = Object.entries(skillCategories).map(([k,c]) => `<button data-skill="${k}" class="tab-btn ${currentSkillCategory===k?'active':''} px-4 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">${c.label}</button>`).join('');
-      document.querySelectorAll('[data-skill]').forEach(b => b.addEventListener('click', () => { currentSkillCategory = b.dataset.skill; renderSkillTabs(); renderSkills(); }));
-    }
     function renderSkills() {
-      document.getElementById('skillsGrid').innerHTML = skillCategories[currentSkillCategory].skills.map(s => `<div class="p-4 bg-slate-50 hover:bg-white border border-transparent hover:border-slate-200 rounded-lg transition-all"><div class="text-sm font-medium text-slate-900 mb-2">${s.name}</div><span class="inline-block text-xs px-2 py-0.5 rounded-full font-medium ${s.level==='Expert'?'bg-slate-900 text-white':'bg-slate-200 text-slate-700'}">${s.level}</span></div>`).join('');
+      const leftColumn = {
+        label: 'AI & Cloud Focus',
+        subtitle: 'AI-first engineering',
+        accent: 'blue',
+        categories: ['ai', 'devops']
+      };
+      const rightColumn = {
+        label: 'Enterprise Engineering',
+        subtitle: 'Deep expertise',
+        accent: 'slate',
+        categories: ['backend', 'frontend', 'data', 'testing']
+      };
+
+      function renderColumn(col) {
+        const accentHeader = col.accent === 'blue'
+          ? 'bg-blue-600 text-white'
+          : 'bg-slate-900 text-white';
+        const categories = col.categories.map(key => {
+          const cat = skillCategories[key];
+          return `
+            <div class="mb-4">
+              <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">${cat.label}</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${cat.skills.map(s => `
+                  <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-medium bg-white border border-slate-200 text-slate-700">
+                    <span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${s.level === 'Expert' ? 'bg-slate-900' : 'bg-slate-300'}"></span>${s.name}
+                  </span>`).join('')}
+              </div>
+            </div>`;
+        }).join('');
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+            <div class="px-6 py-4 ${accentHeader} flex items-center justify-between">
+              <div>
+                <div class="font-semibold text-sm">${col.label}</div>
+                <div class="text-xs opacity-70 mt-0.5">${col.subtitle}</div>
+              </div>
+            </div>
+            <div class="p-6">${categories}</div>
+          </div>`;
+      }
+
+      document.getElementById('skillsGrid').innerHTML =
+        renderColumn(leftColumn) + renderColumn(rightColumn);
     }
+    function renderSkillTabs() {} // no-op — tabs replaced by two-column layout
     function renderPrintAllSkills() {
       const el = document.getElementById('printAllSkills');
       if (!el) return;
