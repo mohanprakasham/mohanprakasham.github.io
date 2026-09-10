@@ -183,7 +183,7 @@
     .caption-scroll::-webkit-scrollbar-track { background: transparent; }
     .caption-scroll::-webkit-scrollbar-thumb { background-color: #93c5fd; border-radius: 3px; }
     @media (max-width: 640px) {
-      .caption-scroll { height: 150px; }
+      .caption-scroll { height: 200px; }
     }
 
     /* === HERO ENHANCEMENTS (Combo A) === */
@@ -1604,6 +1604,8 @@
       let currentNarrationKey = null;
       let currentWordIndex = 0;
       let currentWords = [];
+      let fallbackTimer = null;
+      let boundaryReceived = false;
 
       const mouthShapes = [
         'M 86 158 L 86 160 M 93 157 L 93 161 M 100 156 L 100 162 M 107 157 L 107 161 M 114 158 L 114 160',
@@ -1789,6 +1791,37 @@
         }
       }
 
+      // Some mobile browsers never fire SpeechSynthesisUtterance 'boundary' events — advance highlighting by estimated timing instead
+      function startFallbackHighlight() {
+        if (fallbackTimer || !currentWords.length) return;
+        const wordsPerMinuteBase = 165;
+        const msPerWord = 60000 / (wordsPerMinuteBase * currentRate);
+        let idx = currentWordIndex;
+        fallbackTimer = setInterval(() => {
+          if (boundaryReceived) { clearInterval(fallbackTimer); fallbackTimer = null; return; }
+          if (isPaused || !isSpeaking) return;
+          idx++;
+          if (idx >= currentWords.length) { clearInterval(fallbackTimer); fallbackTimer = null; return; }
+          const spans = document.querySelectorAll('.caption-word');
+          spans.forEach((s, i2) => s.classList.toggle('spoken', i2 <= idx));
+          currentWordIndex = idx;
+          const container = document.getElementById('captionText');
+          const currentSpan = spans[idx];
+          if (container && currentSpan) {
+            const cRect = container.getBoundingClientRect();
+            const sRect = currentSpan.getBoundingClientRect();
+            if (sRect.bottom > cRect.bottom - 4) {
+              container.scrollTo({ top: container.scrollTop + (sRect.bottom - cRect.bottom) + 24, behavior: 'smooth' });
+            } else if (sRect.top < cRect.top + 4) {
+              container.scrollTo({ top: container.scrollTop - (cRect.top - sRect.top) - 12, behavior: 'smooth' });
+            }
+          }
+        }, msPerWord);
+      }
+      function stopFallbackHighlight() {
+        if (fallbackTimer) { clearInterval(fallbackTimer); fallbackTimer = null; }
+      }
+
       // Section-specific header titles
       const sectionTitles = {
         home: '👋 Introducing Mohan',
@@ -1809,6 +1842,7 @@
         const text = narrations[key];
         if (!text) return;
         currentNarrationKey = key;
+        boundaryReceived = false;
 
         // Update section-specific header title
         const titleEl = document.getElementById('widgetHeaderTitle');
@@ -1834,13 +1868,18 @@
           isPaused = false;
           animateMouth(true);
           updatePlayPauseIcon();
+          // If no boundary event arrives shortly, this browser doesn't support word timing — fall back to estimated pacing
+          setTimeout(() => { if (!boundaryReceived) startFallbackHighlight(); }, 350);
         };
         utt.onboundary = (e) => {
+          boundaryReceived = true;
+          stopFallbackHighlight();
           if (e.name === 'word') highlightWordAt(e.charIndex);
         };
         utt.onend = () => {
           isSpeaking = false;
           animateMouth(false);
+          stopFallbackHighlight();
           document.querySelectorAll('.narrate-btn').forEach(b => b.classList.remove('playing'));
           // Mark all words spoken
           document.querySelectorAll('.caption-word').forEach(s => s.classList.add('spoken'));
@@ -1906,6 +1945,7 @@
         isTourMode = false;
         tourIndex = -1;
         animateMouth(false);
+        stopFallbackHighlight();
         document.querySelectorAll('.narrate-btn').forEach(b => b.classList.remove('playing'));
         updatePlayPauseIcon();
       }
