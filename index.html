@@ -115,7 +115,7 @@ gtag('config', 'G-DCKHQ6KNNQ');
 <style>
 /* =====================================================================
 THEME TOKENS
-===================================================================== /
+===================================================================== */
 :root {
 --bg: #ffffff; --bg-alt: #f8fafc; --bg-card: #ffffff;
 --border: #e2e8f0; --border-hover: #94a3b8;
@@ -146,25 +146,25 @@ transition: background-color 0.3s ease, color 0.3s ease;
 #contact .dot-grid-dark { background-image: none !important; }
 /* =====================================================================
 DARK MODE OVERRIDES
-===================================================================== /
-/* ── Universal dark mode text ── /
-/* Every visible text element gets a bright readable colour /
+===================================================================== */
+/* ── Universal dark mode text ── */
+/* Every visible text element gets a bright readable colour */
 [data-theme="dark"] :not(svg):not(path):not(circle):not(line):not(rect):not(polygon):not(polyline):not(ellipse):not(text):not(script):not(style) {
 color: inherit;
 }
-/* Base body text /
+/* Base body text */
 [data-theme="dark"] body { color: #e2e8f0 !important; }
-/* Headings — near white /
+/* Headings — near white */
 [data-theme="dark"] h1, [data-theme="dark"] h2,
 [data-theme="dark"] h3, [data-theme="dark"] h4,
 [data-theme="dark"] h5, [data-theme="dark"] h6 { color: #f8fafc !important; }
-/* Paragraphs and spans — bright readable grey /
+/* Paragraphs and spans — bright readable grey */
 [data-theme="dark"] p,
 [data-theme="dark"] span,
 [data-theme="dark"] li,
 [data-theme="dark"] label,
 [data-theme="dark"] div { color: #e2e8f0; }
-/* Tailwind slate scale — all brightened /
+/* Tailwind slate scale — all brightened */
 [data-theme="dark"] .text-slate-900 { color: #f8fafc !important; }
 [data-theme="dark"] .text-slate-800 { color: #f1f5f9 !important; }
 [data-theme="dark"] .text-slate-700 { color: #e2e8f0 !important; }
@@ -172,42 +172,42 @@ color: inherit;
 [data-theme="dark"] .text-slate-500 { color: #cbd5e1 !important; }
 [data-theme="dark"] .text-slate-400 { color: #94a3b8 !important; }
 [data-theme="dark"] .text-slate-300 { color: #64748b !important; }
-/* Small text gets extra brightness boost /
+/* Small text gets extra brightness boost */
 [data-theme="dark"] .text-xs { color: #cbd5e1 !important; }
 [data-theme="dark"] .text-sm { color: #e2e8f0 !important; }
-/* Accent colours /
+/* Accent colours */
 [data-theme="dark"] .text-blue-600 { color: #60a5fa !important; }
 [data-theme="dark"] .text-blue-400 { color: #93c5fd !important; }
 [data-theme="dark"] .text-blue-500 { color: #60a5fa !important; }
 [data-theme="dark"] .text-green-700 { color: #4ade80 !important; }
 [data-theme="dark"] .text-green-600 { color: #4ade80 !important; }
 [data-theme="dark"] .text-amber-700 { color: #fcd34d !important; }
-/* White text stays white /
+/* White text stays white */
 [data-theme="dark"] .text-white,
 [data-theme="dark"] .text-xs.text-white,
 [data-theme="dark"] .text-sm.text-white { color: #ffffff !important; }
-/* White text on dark buttons/badges stays white /
+/* White text on dark buttons/badges stays white */
 [data-theme="dark"] .text-white { color: #ffffff !important; }
 [data-theme="dark"] .bg-slate-900 span, [data-theme="dark"] .bg-blue-600 span { color: #ffffff !important; }
-/* Global backgrounds /
+/* Global backgrounds */
 [data-theme="dark"] .bg-white { background-color: #1e293b !important; }
 [data-theme="dark"] .bg-slate-50 { background-color: #0f172a !important; }
 [data-theme="dark"] .bg-slate-100 { background-color: #1e293b !important; }
 [data-theme="dark"] .border-slate-100 { border-color: #334155 !important; }
 [data-theme="dark"] .border-slate-200 { border-color: #334155 !important; }
-/* Navbar /
+/* Navbar */
 [data-theme="dark"] #navbar { background: rgba(15,23,42,0.97) !important; border-color: #334155 !important; }
 [data-theme="dark"] .nav-link { color: #94a3b8 !important; }
 [data-theme="dark"] .nav-link:hover, [data-theme="dark"] .nav-link.active { color: #60a5fa !important; background: rgba(96,165,250,0.1) !important; }
 [data-theme="dark"] #navbar .bg-white { background: #1e293b !important; }
 [data-theme="dark"] #navbar .border-slate-200 { border-color: #334155 !important; }
-/* Mobile menu /
+/* Mobile menu */
 [data-theme="dark"] #mobileMenu { background: #1e293b !important; border-color: #334155 !important; }
 [data-theme="dark"] #mobileMenu a { color: #e2e8f0 !important; }
 [data-theme="dark"] #mobileMenu a:hover { background: #2d3f55 !important; }
 [data-theme="dark"] #mobileMenu .border-slate-100 { border-color: #334155 !important; }
 [data-theme="dark"] #mobileMenu button { background: #60a5fa !important; color: #0f172a !important; }
-/* Hero /
+/* Hero */
 [data-theme="dark"] #home { background: #0f172a !important; }
 [data-theme="dark"] #home > .absolute.inset-0.bg-gradient-to-br { background: #0f172a !important; }
 [data-theme="dark"] #home .mesh-1 { background: rgba(37,99,235,0.12) !important; }
@@ -217,7 +217,7 @@ color: inherit;
 [data-theme="dark"] #home .bg-white.border { background: #162032 !important; border-color: #2d4a6e !important; box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 0 1px rgba(96,165,250,0.1) !important; }
 [data-theme="dark"] #home .bg-slate-50 { background: #0f172a !important; }
 [data-theme="dark"] #home .bg-blue-50 { background: rgba(37,99,235,0.15) !important; }
-/* Hero right card — icon containers and icon strokes /
+/* Hero right card — icon containers and icon strokes */
 [data-theme="dark"] #home .bg-white.border .bg-slate-50 { background: rgba(255,255,255,0.08) !important; }
 [data-theme="dark"] #home .bg-white.border svg { stroke: #93c5fd !important; }
 [data-theme="dark"] #home .bg-white.border .ai-chip-bg { fill: #3b82f6 !important; }
@@ -229,17 +229,17 @@ color: inherit;
 [data-theme="dark"] #home .text-slate-700 { color: #cbd5e1 !important; }
 [data-theme="dark"] #home .text-slate-600 { color: #94a3b8 !important; }
 [data-theme="dark"] #home .text-slate-500 { color: #94a3b8 !important; }
-/* Hero right card — subtitle rows like "Azure AI · Llama · PhiData" /
+/* Hero right card — subtitle rows like "Azure AI · Llama · PhiData" */
 [data-theme="dark"] #home .bg-white.border .text-xs { color: #94a3b8 !important; }
-/* Hero stats labels like "Years Experience" /
+/* Hero stats labels like "Years Experience" */
 [data-theme="dark"] #home .text-sm.text-slate-500 { color: #94a3b8 !important; }
-/* About /
+/* About */
 [data-theme="dark"] #about { background: #1e293b !important; }
 [data-theme="dark"] #about .bg-white { background: #263347 !important; }
 [data-theme="dark"] #about .bg-slate-900 { background: #60a5fa !important; }
 [data-theme="dark"] #about p { color: #cbd5e1 !important; }
 [data-theme="dark"] #about h3 { color: #f1f5f9 !important; }
-/* Skills /
+/* Skills */
 [data-theme="dark"] #skills { background: #0f172a !important; }
 [data-theme="dark"] #skills .bg-white { background: #1e293b !important; }
 [data-theme="dark"] #skills .bg-blue-600 { background: #2563eb !important; }
@@ -249,7 +249,7 @@ color: inherit;
 [data-theme="dark"] #skills .text-xs.font-semibold.text-slate-500 { color: #64748b !important; }
 [data-theme="dark"] #skills .bg-slate-900.rounded-full { background: #60a5fa !important; }
 [data-theme="dark"] #skills .bg-slate-300.rounded-full { background: #334155 !important; }
-/* Certifications /
+/* Certifications */
 [data-theme="dark"] #certifications { background: #1e293b !important; }
 [data-theme="dark"] #certifications .bg-white { background: #263347 !important; }
 [data-theme="dark"] #certifications .bg-gradient-to-br { background: #263347 !important; }
@@ -261,7 +261,7 @@ color: inherit;
 [data-theme="dark"] #certifications p { color: #cbd5e1 !important; }
 [data-theme="dark"] #certifications .bg-slate-50.border { background: #1e293b !important; }
 [data-theme="dark"] #certifications .hover:shadow-xl:hover { box-shadow: 0 0 0 1px #60a5fa, 0 10px 30px rgba(0,0,0,0.4) !important; }
-/* Experience /
+/* Experience */
 [data-theme="dark"] #experience { background: #0f172a !important; }
 [data-theme="dark"] #experience .bg-white { background: #1e293b !important; }
 [data-theme="dark"] #experience h3 { color: #f1f5f9 !important; }
@@ -276,7 +276,7 @@ color: inherit;
 [data-theme="dark"] #experience .bg-slate-50 { background: #263347 !important; }
 [data-theme="dark"] #experience .text-slate-400 { color: #94a3b8 !important; }
 [data-theme="dark"] #projectsList .bg-blue-50 { background: rgba(96,165,250,0.15) !important; color: #bfdbfe !important; border-color: rgba(96,165,250,0.35) !important; }
-/* Achievements /
+/* Achievements */
 [data-theme="dark"] #achievements { background: #1e293b !important; }
 [data-theme="dark"] #achievements .bg-white { background: #263347 !important; }
 [data-theme="dark"] #achievements h4 { color: #f1f5f9 !important; }
@@ -287,20 +287,20 @@ color: inherit;
 [data-theme="dark"] #achievements .bg-gradient-to-br { background: #263347 !important; }
 [data-theme="dark"] #achievements h3 { color: #f1f5f9 !important; }
 [data-theme="dark"] #achievements p { color: #cbd5e1 !important; }
-/* Contact /
+/* Contact */
 #contact { background-color: #0f172a !important; }
 [data-theme="dark"] #contact { background: #0f172a !important; }
 [data-theme="dark"] #contact p { color: #cbd5e1 !important; }
 [data-theme="dark"] #contact h2 { color: #f1f5f9 !important; }
 [data-theme="dark"] #contact h2 span.text-blue-400 { color: #60a5fa !important; }
-/* Modal /
+/* Modal */
 [data-theme="dark"] #recognitionModal .bg-white { background: #1e293b !important; }
 [data-theme="dark"] #recognitionModal .border-slate-100 { border-color: #334155 !important; }
 [data-theme="dark"] #recognitionModal h3 { color: #f1f5f9 !important; }
 [data-theme="dark"] #recognitionModal .text-slate-700 { color: #e2e8f0 !important; }
 [data-theme="dark"] #recognitionModal .bg-slate-100 { background: #334155 !important; }
 [data-theme="dark"] #recognitionModal .bg-slate-50 { background: #263347 !important; }
-/* Audio widget /
+/* Audio widget */
 [data-theme="dark"] #mohanWidget.minimized { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
 [data-theme="dark"] #mohanWidget.expanded { background: #1e293b !important; border-color: #334155 !important; box-shadow: var(--shadow-lg) !important; }
 [data-theme="dark"] #mohanWidget .bg-slate-50 { background: #263347 !important; }
@@ -308,7 +308,7 @@ color: inherit;
 [data-theme="dark"] #mohanWidget .text-slate-800 { color: #e2e8f0 !important; }
 [data-theme="dark"] #mohanWidget .speed-btn { background: #263347 !important; color: #94a3b8 !important; border-color: #334155 !important; }
 [data-theme="dark"] #mohanWidget .bg-slate-900 { background: #60a5fa !important; }
-/* Verified credential badge /
+/* Verified credential badge */
 .verified-badge {
 background: linear-gradient(135deg, #dcfce7, #d1fae5);
 color: #15803d;
@@ -329,7 +329,7 @@ background: rgba(22,163,74,0.3);
 color: #86efac;
 border-color: rgba(22,163,74,0.5);
 }
-/* Cert card hover glow for credentialed cards /
+/* Cert card hover glow for credentialed cards */
 a.cert-card:hover {
 border-color: #3b82f6 !important;
 box-shadow: 0 0 0 1px rgba(59,130,246,0.3), 0 8px 25px rgba(59,130,246,0.12) !important;
@@ -338,16 +338,16 @@ box-shadow: 0 0 0 1px rgba(59,130,246,0.3), 0 8px 25px rgba(59,130,246,0.12) !im
 border-color: #60a5fa !important;
 box-shadow: 0 0 0 1px rgba(96,165,250,0.3), 0 8px 25px rgba(96,165,250,0.15) !important;
 }
-/* Theme toggle /
+/* Theme toggle */
 .theme-toggle { transition: transform 0.3s ease; }
 .theme-toggle:hover { transform: rotate(20deg); }
 section, nav { transition: background-color 0.3s ease, border-color 0.3s ease; }
-/* Suppress transitions during print preparation /
+/* Suppress transitions during print preparation */
 .printing-prep , .printing-prep ::before, .printing-prep ::after {
 transition: none !important;
 animation: none !important;
 }
-/* Print always light /
+/* Print always light */
 @media print {
 :root, [data-theme="dark"] {
 --bg: #ffffff !important; --bg-alt: #f8fafc !important;
@@ -367,7 +367,7 @@ animation: none !important;
 .animate-ping-slow { animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
 .fade-in { animation: fadeIn 0.3s ease-out; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
-/* === MOHAN AVATAR ANIMATIONS === /
+/* === MOHAN AVATAR ANIMATIONS === */
 @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015); } }
 @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 @keyframes pulse-ring { 0% { transform: scale(0.95); opacity: 0.7; } 100% { transform: scale(1.4); opacity: 0; } }
@@ -391,14 +391,14 @@ animation: none !important;
 .contact-print-label { display: none; }
 .mohan-widget { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
 .mohan-widget.minimized { width: 84px; height: 84px; }
-/* Safety cap: whole widget (header + avatar + caption + controls) never exceeds the viewport /
+/* Safety cap: whole widget (header + avatar + caption + controls) never exceeds the viewport */
 .mohan-widget.expanded { width: 380px; max-height: min(560px, calc(100dvh - 40px)); }
 @media (max-width: 640px) {
 .mohan-widget.expanded { width: calc(100vw - 32px); max-height: min(480px, calc(100dvh - 32px)); }
 }
 .caption-word { transition: color 0.1s; }
 .caption-word.spoken { color: #1d4ed8; font-weight: 500; }
-/* Fixed-size scroller so long narrations (e.g. Achievements) never push the widget off-screen /
+/* Fixed-size scroller so long narrations (e.g. Achievements) never push the widget off-screen */
 .caption-scroll {
 height: 220px;
 overflow-y: auto;
@@ -414,8 +414,8 @@ scrollbar-color: #93c5fd transparent;
 @media (max-width: 640px) {
 .caption-scroll { height: 200px; }
 }
-/* === HERO ENHANCEMENTS (Combo A) === /
-/* Animated gradient mesh blobs /
+/* === HERO ENHANCEMENTS (Combo A) === */
+/* Animated gradient mesh blobs */
 @keyframes mesh-drift-1 {
 0%, 100% { transform: translate(0, 0) scale(1); }
 33% { transform: translate(40px, -20px) scale(1.08); }
@@ -435,7 +435,7 @@ scrollbar-color: #93c5fd transparent;
 .mesh-2 { animation: mesh-drift-2 28s ease-in-out infinite; }
 .mesh-3 { animation: mesh-drift-3 18s ease-in-out infinite; }
 .mesh-4 { animation: mesh-drift-1 26s ease-in-out infinite reverse; }
-/* Floating tech-stack icons /
+/* Floating tech-stack icons */
 @keyframes tech-float-a {
 0%, 100% { transform: translateY(0) rotate(0deg); }
 50% { transform: translateY(-14px) rotate(4deg); }
@@ -451,7 +451,7 @@ scrollbar-color: #93c5fd transparent;
 .tech-d { animation: tech-float-b 6.5s ease-in-out infinite 2s; }
 .tech-e { animation: tech-float-a 10s ease-in-out infinite 0.7s; }
 .tech-f { animation: tech-float-b 8.5s ease-in-out infinite 2.5s; }
-/* Typing animation cursor /
+/* Typing animation cursor */
 .typing-cursor::after {
 content: '|';
 display: inline-block;
@@ -465,22 +465,22 @@ margin-left: 4px;
 50%, 100% { opacity: 0; }
 }
 /* Avatar container — fully transparent so the page background shows through cleanly
-around the SVG badge. The SVG circle itself fills 100% of the container. /
+around the SVG badge. The SVG circle itself fills 100% of the container. */
 #avatarContainer {
 background: transparent !important;
 background-color: transparent !important;
 }
-/* Left-align section header rows /
+/* Left-align section header rows */
 section .flex.items-center.justify-between.flex-wrap.gap-3.mb-3 {
 justify-content: flex-start !important;
 }
-/* === ATS-friendly print / Save as PDF styles === /
+/* === ATS-friendly print / Save as PDF styles === */
 @media print {
-/* Hide only the floating interactive widget and audio buttons /
+/* Hide only the floating interactive widget and audio buttons */
 nav, #mohanWidget, .narrate-btn, button[data-narrate] { display: none !important; }
-/* Hide the project expand/collapse arrows (no meaning in PDF) /
+/* Hide the project expand/collapse arrows (no meaning in PDF) */
 .chevron { display: none !important; }
-/* Expand all collapsed projects so PDF has every detail /
+/* Expand all collapsed projects so PDF has every detail */
 .project-content,
 .project-card .project-content,
 .project-card:not(.expanded) .project-content {
@@ -493,46 +493,46 @@ overflow: visible !important;
 transform: none !important;
 animation: none !important;
 }
-/* Clean printable background /
+/* Clean printable background */
 body { color: #0f172a !important; background: white !important; font-size: 10.5pt; line-height: 1.45; padding: 0 !important; }
-/* Remove section backgrounds but keep icons and structure /
+/* Remove section backgrounds but keep icons and structure */
 section { padding: 0.75rem 0 !important; min-height: 0 !important; page-break-inside: auto; }
 .bg-slate-900 { background: white !important; color: #0f172a !important; }
 .bg-slate-50, .bg-slate-100 { background: #f8fafc !important; }
-/* About section icon containers — keep dark navy background so white icons inside show /
+/* About section icon containers — keep dark navy background so white icons inside show */
 #about .w-11.h-11.rounded-lg.bg-slate-900,
 #about .w-11.h-11.bg-slate-900 {
 background-color: #0f172a !important;
 color: white !important;
 }
 #about .w-11.h-11.bg-slate-900 svg { color: white !important; stroke: white !important; }
-/* Achievement icon containers — keep light gray with dark icons /
+/* Achievement icon containers — keep light gray with dark icons */
 #achievements .w-10.h-10.bg-slate-50 {
 background-color: #f1f5f9 !important;
 }
 #achievements .w-10.h-10.bg-slate-50 svg { color: #334155 !important; stroke: #334155 !important; }
-/* Current Role briefcase icon container in hero /
+/* Current Role briefcase icon container in hero */
 #home .bg-blue-50 { background-color: #eff6ff !important; }
 #home .bg-blue-50 svg { stroke: #2563eb !important; }
-/* Status pill (Available for AI engineering roles) — keep green dot visible /
+/* Status pill (Available for AI engineering roles) — keep green dot visible */
 #home .bg-green-500, #home .bg-green-400 { background-color: #22c55e !important; }
 #home .relative.flex.h-2.w-2 .relative { background-color: #22c55e !important; display: inline-block !important; width: 0.5rem !important; height: 0.5rem !important; border-radius: 9999px !important; }
-/* Keep section icons visible — they're meaningful content /
+/* Keep section icons visible — they're meaningful content */
 svg, svg * { display: inline-block !important; visibility: visible !important; opacity: 1 !important; }
 svg circle, svg rect, svg path, svg polygon, svg line, svg ellipse, svg text {
 visibility: visible !important;
 opacity: 1 !important;
 }
-/* Color preservation for icons (Chrome/Edge respect this for print color accuracy) /
+/* Color preservation for icons (Chrome/Edge respect this for print color accuracy) */
 { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
-/* Make sure all text colors are readable on white /
+/* Make sure all text colors are readable on white */
 .text-white { color: #0f172a !important; }
 .text-slate-300, .text-slate-400, .text-slate-500 { color: #475569 !important; }
 .text-blue-400, .text-blue-600 { color: #1d4ed8 !important; }
 .text-green-700, .text-green-600 { color: #15803d !important; }
-/* Hide education logo in print — no empty space left behind /
+/* Hide education logo in print — no empty space left behind */
 .education-logo-container { display: none !important; }
-/* Keep cert badge images and education logo visible in print /
+/* Keep cert badge images and education logo visible in print */
 #certifications img {
 display: block !important;
 visibility: visible !important;
@@ -540,7 +540,7 @@ opacity: 1 !important;
 -webkit-print-color-adjust: exact !important;
 print-color-adjust: exact !important;
 }
-/* Cert badge images — ensure they render at proper size /
+/* Cert badge images — ensure they render at proper size */
 #certifications .w-20.h-20 {
 width: 64pt !important;
 height: 64pt !important;
@@ -551,62 +551,62 @@ width: 64pt !important;
 height: 64pt !important;
 object-fit: contain !important;
 }
-/* Borders should remain visible /
+/* Borders should remain visible */
 [class="border"] { border-color: #cbd5e1 !important; }
 .border-white\/10, .border-white\/20 { border-color: #cbd5e1 !important; }
-/* Reduce decorative backgrounds but keep important ones (cert badges) /
+/* Reduce decorative backgrounds but keep important ones (cert badges) */
 .blur-3xl, .dot-grid, .dot-grid-dark, .mesh-blob { display: none !important; }
 .ring-4, .ring-2 { box-shadow: none !important; }
-/* KEEP shadows on cards for visual separation in PDF /
+/* KEEP shadows on cards for visual separation in PDF */
 .shadow-lg, .shadow-xl, .shadow-2xl, .shadow-md, .shadow-sm, .shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important; }
-/* Avoid awkward page breaks /
+/* Avoid awkward page breaks */
 .project-card, .group, h2, h3 { break-inside: avoid; page-break-inside: avoid; }
 h2, h3 { break-after: avoid; page-break-after: avoid; color: #0f172a !important; }
-/* === ORPHAN HEADING PREVENTION === /
+/* === ORPHAN HEADING PREVENTION === */
 /* Section header blocks (label + audio button + h2 + intro text) must stay together
-and stay attached to the first content card below /
+and stay attached to the first content card below */
 section .max-w-3xl {
 break-inside: avoid !important;
 page-break-inside: avoid !important;
 break-after: avoid !important;
 page-break-after: avoid !important;
 }
-/* Small uppercase section labels (ABOUT, TECHNICAL SKILLS, etc.) must stay with their heading /
+/* Small uppercase section labels (ABOUT, TECHNICAL SKILLS, etc.) must stay with their heading */
 section .text-sm.font-medium.text-blue-600.uppercase,
 section .text-sm.font-medium.text-blue-400.uppercase {
 break-after: avoid !important;
 page-break-after: avoid !important;
 }
-/* h2 must stay with following content /
+/* h2 must stay with following content */
 h2 { break-after: avoid-page !important; page-break-after: avoid !important; }
-/* The paragraph right after h2 must also stay near content /
+/* The paragraph right after h2 must also stay near content */
 h2 + p, h2 ~ p { break-before: avoid !important; page-break-before: avoid !important; }
-/* Keep Current Role widget (right-side card in hero) together /
+/* Keep Current Role widget (right-side card in hero) together */
 #home .lg\:col-span-5 > .relative,
 #home .lg\:col-span-5 .bg-white.border.border-slate-200.rounded-3xl {
 break-inside: avoid !important;
 page-break-inside: avoid !important;
 }
-/* Keep About competency cards from breaking mid-card /
+/* Keep About competency cards from breaking mid-card */
 #about .group { break-inside: avoid !important; page-break-inside: avoid !important; }
-/* Keep certification cards from breaking mid-card /
+/* Keep certification cards from breaking mid-card */
 #certifications .group { break-inside: avoid !important; page-break-inside: avoid !important; }
-/* Keep achievement cards from breaking /
+/* Keep achievement cards from breaking */
 #achievements .group { break-inside: avoid !important; page-break-inside: avoid !important; }
-/* Keep each skill category together /
+/* Keep each skill category together */
 .print-skill-category { break-inside: avoid !important; page-break-inside: avoid !important; }
 /* Force a page break BEFORE each section heading if it would orphan
-(this guarantees the heading appears with its content) /
+(this guarantees the heading appears with its content) */
 section:not(#home) { page-break-before: auto; }
-/* Tighter spacing between sections in PDF — less risk of half-empty pages /
+/* Tighter spacing between sections in PDF — less risk of half-empty pages */
 section { padding: 0.5rem 0 !important; }
 section .mb-12, section .mb-16 { margin-bottom: 0.75rem !important; }
-/* Expand external links to show full URLs /
+/* Expand external links to show full URLs */
 a[href^="http"]:after, a[href^="mailto"]:after, a[href^="tel"]:after {
 content: " (" attr(href) ")"; font-size: 88%; color: #64748b;
 }
 a[href^="#"]:after { content: ""; }
-/* Contact section — show details in print, hide icon-only layout /
+/* Contact section — show details in print, hide icon-only layout */
 #contact .contact-icon-btn {
 display: flex !important;
 width: auto !important;
@@ -631,7 +631,7 @@ flex-shrink: 0 !important;
 stroke: #334155 !important;
 fill: #334155 !important;
 }
-/* Flag badge is a screen-only decoration, not needed once contact details are spelled out in print /
+/* Flag badge is a screen-only decoration, not needed once contact details are spelled out in print */
 #contact .contact-flag-badge { display: none !important; }
 .contact-print-label {
 display: inline !important;
@@ -642,7 +642,7 @@ text-align: left !important;
 }
 #contact, #contact * { text-align: left !important; }
 #contact a[href]:after { content: "" !important; }
-/* === SKILLS SECTION — PDF SHOWS ALL CATEGORIES === /
+/* === SKILLS SECTION — PDF SHOWS ALL CATEGORIES === */
 #skills #skillTabs { display: none !important; }
 #skills #skillsGrid { display: none !important; }
 #printAllSkills { display: block !important; }
@@ -681,7 +681,7 @@ text-transform: uppercase !important;
 letter-spacing: 0.5px !important;
 margin-bottom: 0.35rem !important;
 }
-/* Compact hero — keep all content visible /
+/* Compact hero — keep all content visible */
 #home { min-height: 0 !important; padding: 0 !important; padding-top: 0 !important; }
 #home > .relative.max-w-6xl { padding-top: 0.5rem !important; padding-bottom: 1rem !important; }
 #home h1 { font-size: 28pt !important; line-height: 1.05 !important; margin-bottom: 0.75rem !important; }
@@ -690,12 +690,12 @@ margin-bottom: 0.35rem !important;
 #home .mb-4 { margin-bottom: 0.3rem !important; }
 #home .pt-8 { padding-top: 0.75rem !important; }
 #home .gap-12 { gap: 1.5rem !important; }
-/* Keep the "Available for AI engineering roles" pill visible /
+/* Keep the "Available for AI engineering roles" pill visible */
 #home .inline-flex.items-center.gap-2.px-3.py-1\.5 { background-color: white !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; }
-/* Strip timeline vertical line /
+/* Strip timeline vertical line */
 .absolute.left-4, .absolute.left-2 { display: none !important; }
 .pl-12, .pl-16 { padding-left: 0 !important; }
-/* Page setup /
+/* Page setup */
 @page { margin: 0.4in 0.5in 0.5in 0.5in; }
 @page :first { margin-top: 0.3in; }
 }
@@ -704,7 +704,7 @@ ATS-OPTIMIZED PRINT MODE
 Activated when body has .ats-print-mode class.
 Strips ALL decorative content (badges, icons, gradients, hex shapes)
 and shows pure text content optimized for ATS parsing.
-===================================================================== /
+===================================================================== */
 @media print {
 body.ats-print-mode * {
 font-family: 'Arial', 'Helvetica', sans-serif !important;
@@ -714,7 +714,7 @@ box-shadow: none !important;
 border-color: #666 !important;
 text-shadow: none !important;
 }
-/* Hide everything decorative /
+/* Hide everything decorative */
 body.ats-print-mode nav,
 body.ats-print-mode #mohanWidget,
 body.ats-print-mode .narrate-btn,
@@ -749,7 +749,7 @@ body.ats-print-mode .hero-stat {
 display: none !important;
 visibility: hidden !important;
 }
-/* Reset hero — show only essential info /
+/* Reset hero — show only essential info */
 body.ats-print-mode #home {
 padding: 0 !important;
 min-height: 0 !important;
@@ -781,7 +781,7 @@ font-size: 13pt !important;
 font-weight: 600 !important;
 }
 body.ats-print-mode #home #typingText { font-size: 0 !important; }
-/* All section labels become bold uppercase headings /
+/* All section labels become bold uppercase headings */
 body.ats-print-mode section {
 padding: 8pt 0 !important;
 page-break-inside: auto !important;
@@ -817,7 +817,7 @@ body.ats-print-mode section p, body.ats-print-mode section li, body.ats-print-mo
 font-size: 10pt !important;
 line-height: 1.4 !important;
 }
-/* About: remove card styling, render as plain paragraphs /
+/* About: remove card styling, render as plain paragraphs */
 body.ats-print-mode #about .grid {
 display: block !important;
 }
@@ -832,7 +832,7 @@ body.ats-print-mode #about .group h3 {
 font-size: 11pt !important;
 font-weight: 700 !important;
 }
-/* Force-hide About icon containers AND their inner svgs (both layers) /
+/* Force-hide About icon containers AND their inner svgs (both layers) */
 body.ats-print-mode #about .w-11,
 body.ats-print-mode #about .w-11.h-11,
 body.ats-print-mode #about .group > div:first-child,
@@ -845,7 +845,7 @@ height: 0 !important;
 margin: 0 !important;
 padding: 0 !important;
 }
-/* Skills: keep print-all-skills block, plain text format /
+/* Skills: keep print-all-skills block, plain text format */
 body.ats-print-mode #printAllSkills { display: block !important; }
 body.ats-print-mode .print-skill-category {
 margin: 4pt 0 !important;
@@ -875,7 +875,7 @@ text-decoration: none !important;
 body.ats-print-mode .print-skill-chip.expert::before {
 content: "" !important;
 }
-/* Skills legend — plain text format /
+/* Skills legend — plain text format */
 body.ats-print-mode #printAllSkills > div:last-child {
 margin-top: 6pt !important;
 font-size: 9pt !important;
@@ -891,7 +891,7 @@ font-size: 9pt !important;
 font-style: italic !important;
 color: #000 !important;
 }
-/* Certifications: plain list /
+/* Certifications: plain list */
 body.ats-print-mode #certifications .grid {
 display: block !important;
 }
@@ -917,7 +917,7 @@ background: white !important;
 border: none !important;
 padding: 0 !important;
 }
-/* Experience: expand all projects, plain format /
+/* Experience: expand all projects, plain format */
 body.ats-print-mode .project-content { display: block !important; visibility: visible !important; opacity: 1 !important; height: auto !important; max-height: none !important; }
 body.ats-print-mode .project-card {
 padding-left: 0 !important;
@@ -960,7 +960,7 @@ body.ats-print-mode .project-card li {
 font-size: 10pt !important;
 margin: 1pt 0 !important;
 }
-/* Achievements: plain bulleted list with year inline /
+/* Achievements: plain bulleted list with year inline */
 body.ats-print-mode #achievements .grid {
 display: block !important;
 }
@@ -1004,11 +1004,11 @@ color: #475569 !important;
 font-weight: normal !important;
 }
 body.ats-print-mode #achievements p::before { content: ""; }
-/* Hide the year div completely — already mentioned in the detail /
+/* Hide the year div completely — already mentioned in the detail */
 body.ats-print-mode #achievements .group .text-xs.text-slate-400.mt-2 {
 display: none !important;
 }
-/* Visual print mode — achievement spacing /
+/* Visual print mode — achievement spacing */
 @media print {
 #achievements .group {
 page-break-inside: avoid !important;
@@ -1031,7 +1031,7 @@ border: none !important;
 padding: 4pt 0 !important;
 margin-top: 8pt !important;
 }
-/* Contact: plain text /
+/* Contact: plain text */
 body.ats-print-mode #contact {
 background: white !important;
 padding: 6pt 0 !important;
@@ -1045,14 +1045,14 @@ body.ats-print-mode #contact h2 span { font-size: 14pt !important; color: #000 !
 body.ats-print-mode #contact .flex.flex-wrap.gap-3 {
 display: none !important;
 }
-/* Footer cleanup /
+/* Footer cleanup */
 body.ats-print-mode #contact .mt-16 {
 display: none !important;
 }
 body.ats-print-mode #contact .border-t {
 display: none !important;
 }
-/* Prevent trailing empty page by stripping any margins/padding from last section /
+/* Prevent trailing empty page by stripping any margins/padding from last section */
 body.ats-print-mode #contact {
 padding-bottom: 0 !important;
 margin-bottom: 0 !important;
@@ -1065,14 +1065,14 @@ body.ats-print-mode {
 padding-bottom: 0 !important;
 margin-bottom: 0 !important;
 }
-/* Allow contact section to flow naturally without forcing extra page space /
+/* Allow contact section to flow naturally without forcing extra page space */
 body.ats-print-mode #contact .grid {
 display: block !important;
 }
 body.ats-print-mode #contact h2 + p {
 margin-bottom: 4pt !important;
 }
-/* Page setup for ATS mode /
+/* Page setup for ATS mode */
 body.ats-print-mode { font-size: 10pt; }
 @page { margin: 0.5in; }
 }
