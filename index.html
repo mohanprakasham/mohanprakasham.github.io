@@ -149,7 +149,7 @@ DARK MODE OVERRIDES
 ===================================================================== */
 /* ── Universal dark mode text ── */
 /* Every visible text element gets a bright readable colour */
-[data-theme="dark"] :not(svg):not(path):not(circle):not(line):not(rect):not(polygon):not(polyline):not(ellipse):not(text):not(script):not(style) {
+[data-theme="dark"] *:not(svg):not(path):not(circle):not(line):not(rect):not(polygon):not(polyline):not(ellipse):not(text):not(script):not(style) {
 color: inherit;
 }
 /* Base body text */
@@ -260,7 +260,7 @@ color: inherit;
 [data-theme="dark"] #certifications .bg-slate-100 { background: #334155 !important; }
 [data-theme="dark"] #certifications p { color: #cbd5e1 !important; }
 [data-theme="dark"] #certifications .bg-slate-50.border { background: #1e293b !important; }
-[data-theme="dark"] #certifications .hover:shadow-xl:hover { box-shadow: 0 0 0 1px #60a5fa, 0 10px 30px rgba(0,0,0,0.4) !important; }
+[data-theme="dark"] #certifications .hover\:shadow-xl:hover { box-shadow: 0 0 0 1px #60a5fa, 0 10px 30px rgba(0,0,0,0.4) !important; }
 /* Experience */
 [data-theme="dark"] #experience { background: #0f172a !important; }
 [data-theme="dark"] #experience .bg-white { background: #1e293b !important; }
@@ -281,7 +281,7 @@ color: inherit;
 [data-theme="dark"] #achievements .bg-white { background: #263347 !important; }
 [data-theme="dark"] #achievements h4 { color: #f1f5f9 !important; }
 [data-theme="dark"] #achievements .bg-slate-50 { background: #334155 !important; }
-[data-theme="dark"] #achievements .hover:border-slate-900:hover { border-color: #60a5fa !important; }
+[data-theme="dark"] #achievements .hover\:border-slate-900:hover { border-color: #60a5fa !important; }
 [data-theme="dark"] #achievements .group:hover .bg-slate-50 { background: #60a5fa !important; }
 [data-theme="dark"] #achievements .text-blue-600 { color: #60a5fa !important; }
 [data-theme="dark"] #achievements .bg-gradient-to-br { background: #263347 !important; }
@@ -343,7 +343,7 @@ box-shadow: 0 0 0 1px rgba(96,165,250,0.3), 0 8px 25px rgba(96,165,250,0.15) !im
 .theme-toggle:hover { transform: rotate(20deg); }
 section, nav { transition: background-color 0.3s ease, border-color 0.3s ease; }
 /* Suppress transitions during print preparation */
-.printing-prep , .printing-prep ::before, .printing-prep ::after {
+.printing-prep *, .printing-prep *::before, .printing-prep *::after {
 transition: none !important;
 animation: none !important;
 }
@@ -524,7 +524,7 @@ visibility: visible !important;
 opacity: 1 !important;
 }
 /* Color preservation for icons (Chrome/Edge respect this for print color accuracy) */
-{ -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+*{ -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
 /* Make sure all text colors are readable on white */
 .text-white { color: #0f172a !important; }
 .text-slate-300, .text-slate-400, .text-slate-500 { color: #475569 !important; }
@@ -552,8 +552,8 @@ height: 64pt !important;
 object-fit: contain !important;
 }
 /* Borders should remain visible */
-[class="border"] { border-color: #cbd5e1 !important; }
-.border-white\/10, .border-white\/20 { border-color: #cbd5e1 !important; }
+[class*="border"] { border-color: #cbd5e1 !important; }
+.border-white\\/10, .border-white\\/20 { border-color: #cbd5e1 !important; }
 /* Reduce decorative backgrounds but keep important ones (cert badges) */
 .blur-3xl, .dot-grid, .dot-grid-dark, .mesh-blob { display: none !important; }
 .ring-4, .ring-2 { box-shadow: none !important; }
@@ -582,8 +582,8 @@ h2 { break-after: avoid-page !important; page-break-after: avoid !important; }
 /* The paragraph right after h2 must also stay near content */
 h2 + p, h2 ~ p { break-before: avoid !important; page-break-before: avoid !important; }
 /* Keep Current Role widget (right-side card in hero) together */
-#home .lg\:col-span-5 > .relative,
-#home .lg\:col-span-5 .bg-white.border.border-slate-200.rounded-3xl {
+#home .lg\\:col-span-5 > .relative,
+#home .lg\\:col-span-5 .bg-white.border.border-slate-200.rounded-3xl {
 break-inside: avoid !important;
 page-break-inside: avoid !important;
 }
@@ -691,7 +691,7 @@ margin-bottom: 0.35rem !important;
 #home .pt-8 { padding-top: 0.75rem !important; }
 #home .gap-12 { gap: 1.5rem !important; }
 /* Keep the "Available for AI engineering roles" pill visible */
-#home .inline-flex.items-center.gap-2.px-3.py-1\.5 { background-color: white !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; }
+#home .inline-flex.items-center.gap-2.px-3.py-1\\.5 { background-color: white !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; }
 /* Strip timeline vertical line */
 .absolute.left-4, .absolute.left-2 { display: none !important; }
 .pl-12, .pl-16 { padding-left: 0 !important; }
@@ -725,7 +725,7 @@ body.ats-print-mode .tech-icon,
 body.ats-print-mode .dot-grid,
 body.ats-print-mode .dot-grid-dark,
 body.ats-print-mode #home .inline-flex.items-center.gap-2.px-3,
-body.ats-print-mode #home .lg\:col-span-5,
+body.ats-print-mode #home .lg\\:col-span-5,
 body.ats-print-mode #home .grid.grid-cols-2,
 body.ats-print-mode #home svg,
 body.ats-print-mode #about svg,
@@ -736,7 +736,7 @@ body.ats-print-mode #achievements svg,
 body.ats-print-mode #achievements .w-10,
 body.ats-print-mode #experience .absolute,
 body.ats-print-mode #experience svg,
-body.ats-print-mode #contact .grid.lg\:grid-cols-2 > div:last-child,
+body.ats-print-mode #contact .grid.lg\\:grid-cols-2 > div:last-child,
 body.ats-print-mode #contact svg,
 body.ats-print-mode #skills #skillTabs,
 body.ats-print-mode #skills .bg-white.border.border-slate-200.rounded-2xl,
@@ -757,7 +757,7 @@ min-height: 0 !important;
 body.ats-print-mode #home > .relative {
 padding: 0 !important;
 }
-body.ats-print-mode #home .lg\:col-span-7 {
+body.ats-print-mode #home .lg\\:col-span-7 {
 max-width: 100% !important;
 flex: 0 0 100% !important;
 grid-column: 1 / -1 !important;
@@ -837,7 +837,7 @@ body.ats-print-mode #about .w-11,
 body.ats-print-mode #about .w-11.h-11,
 body.ats-print-mode #about .group > div:first-child,
 body.ats-print-mode #about svg,
-body.ats-print-mode #about [class="rounded-lg"]:first-child {
+body.ats-print-mode #about [class*="rounded-lg"]:first-child {
 display: none !important;
 visibility: hidden !important;
 width: 0 !important;
@@ -1086,7 +1086,7 @@ body.ats-print-mode { font-size: 10pt; }
 <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
 <a href="#home" class="flex items-center gap-2 group">
 <div class="w-9 h-9 rounded-lg overflow-hidden border-2 border-slate-200 group-hover:border-blue-500 transition-colors flex-shrink-0">
-<img src="https://avatars.githubusercontent.com/u/30443083?v=4" alt="MP" class="w-full h-full object-cover" onerror="this.onerror=null;this.parentElement.innerHTML='<div class='w-full h-full bg-slate-900 flex items-center justify-center text-white font-bold text-sm'>MP</div>';" />
+<img src="https://avatars.githubusercontent.com/u/30443083?v=4" alt="MP" class="w-full h-full object-cover" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\'w-full h-full bg-slate-900 flex items-center justify-center text-white font-bold text-sm\'>MP</div>';" />
 </div>
 <span class="font-semibold tracking-tight text-slate-900 text-sm sm:text-base">AI & Cloud Engineer</span>
 </a>
@@ -1199,7 +1199,7 @@ src="https://avatars.githubusercontent.com/u/30443083?v=4"
 alt="Mohan Prakasham"
 class="relative w-20 h-20 md:w-28 md:h-28 rounded-full object-cover border-4 border-white shadow-xl"
 loading="eager"
-onerror="this.onerror=null;this.parentElement.innerHTML='<div class='relative w-24 h-24 md:w-28 md:h-28 rounded-full border-4 border-white shadow-xl bg-gradient-to-br from-blue-700 to-slate-900 flex items-center justify-center text-white font-bold text-2xl'>MP</div>';"
+onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\'relative w-24 h-24 md:w-28 md:h-28 rounded-full border-4 border-white shadow-xl bg-gradient-to-br from-blue-700 to-slate-900 flex items-center justify-center text-white font-bold text-2xl\'>MP</div>';"
 />
 <!-- Available dot -->
 <span class="absolute bottom-1 right-1 w-4 h-4 bg-green-400 border-2 border-white rounded-full shadow"></span>
